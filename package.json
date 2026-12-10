@@ -1,0 +1,9 @@
+{
+  "name": "scout-and-spray",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.33.4"
+  }
+}

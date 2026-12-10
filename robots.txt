@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daggabarbie-prog.github.io/Scout-Spray/sitemap.xml

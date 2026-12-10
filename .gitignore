@@ -1,0 +1,5 @@
+.DS_Store
+claude/
+_to_delete/
+Claude outputs/
+*.bak_*

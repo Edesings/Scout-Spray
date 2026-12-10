@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pest & Disease Library — Scout & Spray</title>
+<meta name="description" content="Background on the biology and conditions behind common garden pests and plant diseases — why they spread, what favors them, and what actually interrupts them.">
+<meta name="keywords" content="garden pest library, plant disease guide, aphid biology, powdery mildew causes, blight conditions, integrated pest management reference, garden pathogen guide">
+<link rel="canonical" href="https://daggabarbie-prog.github.io/Scout-Spray/library.html">
+<meta property="og:title" content="Pest & Disease Library — Scout & Spray">
+<meta property="og:description" content="Background on the biology and conditions behind common garden pests and plant diseases.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daggabarbie-prog.github.io/Scout-Spray/library.html">
+<meta property="og:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-library.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-library.jpg">
+<meta name="twitter:title" content="Pest & Disease Library — Scout & Spray">
+<meta name="twitter:description" content="Why garden pests and plant diseases spread, and what actually interrupts them.">
+<link rel="icon" type="image/png" href="images/brand/favicon-64.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1A3524">
+<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="js/pest-risk.js"></script>
+<style>
+  :root{
+    --beige:#D9BC90; --cream:#FBF3E6; --forest:#1A3524; --forest-mid:#2C5738;
+    --navy:#123258; --gold:#C79A3E; --gold-light:#F0DBA0; --rust:#8B4A2B;
+    --ink:#242A20; --ink-soft:#5B6353; --line:#C9A876;
+    --shadow: 0 4px 16px rgba(30,59,42,0.10);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--beige);color:var(--ink);font-family:'Public Sans',sans-serif;line-height:1.6;}
+  h1,h2,h3,.brand{font-family:'Fraunces',serif;font-weight:600;color:var(--forest);}
+  a{color:var(--navy);}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+
+  header.site{background:var(--forest);border-bottom:3px solid var(--gold);position:relative;}
+  header.masthead-photo{background-size:cover;background-position:center;position:relative;}
+  header.masthead-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,35,25,.55) 0%, rgba(20,35,25,.78) 65%, rgba(20,35,25,.92) 100%);}
+  header.masthead-library{background-image:url('images/banners/masthead-library.jpg');}
+  .masthead-inner{max-width:880px;margin:0 auto;padding:56px 20px 40px;display:flex;align-items:center;gap:18px;position:relative;z-index:1;}
+  .emblem{flex:none;width:84px;height:84px;border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,.35);}
+  .wordmark .brand{color:var(--cream);font-size:30px;margin:0;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.35);}
+  .tagline{color:var(--gold-light);margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-family:'Public Sans',sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.4);}
+  .sitenav{position:relative;z-index:1;}
+
+  .sitenav{background:var(--forest-mid);}
+  .sitenav-inner{max-width:880px;margin:0 auto;padding:0 20px;display:flex;gap:2px;flex-wrap:wrap;}
+  .sitenav a{color:#DCE8DE;text-decoration:none;font-size:13.5px;font-weight:600;padding:12px 16px;display:inline-block;border-bottom:3px solid transparent;letter-spacing:.01em;}
+  .sitenav a:hover{background:rgba(255,255,255,.06);}
+  .sitenav a.active{color:#fff;border-bottom-color:var(--gold);}
+
+  .intro{margin:28px 0 20px;}
+  .intro h1{font-size:27px;margin:0 0 8px;}
+  .intro p{color:var(--ink-soft);font-size:15px;max-width:640px;}
+
+  .filter-row{margin-bottom:18px;}
+  .filter-row input{width:100%;padding:11px 14px;border-radius:4px;border:1.5px solid var(--line);font-family:inherit;font-size:15px;background:#fff;color:var(--ink);}
+  .filter-row input:focus{outline:2.5px solid var(--gold);outline-offset:2px;}
+
+  /* Risk-location banner + per-entry risk badge, added 2026-11-16 -- see js/pest-risk.js for
+     where the percentage itself comes from. */
+  .risk-banner{border:1.5px solid var(--line);border-radius:4px;background:var(--cream);padding:10px 14px;margin-bottom:16px;font-size:13.5px;color:var(--ink-soft);display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .risk-banner strong{color:var(--forest);}
+  .risk-banner a{color:var(--navy);font-weight:600;white-space:nowrap;}
+  .risk-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;color:#fff;white-space:nowrap;letter-spacing:.01em;}
+  .risk-badge.risk-low{background:var(--forest-mid);}
+  .risk-badge.risk-mid{background:var(--gold);color:var(--forest);}
+  .risk-badge.risk-high{background:var(--rust);}
+
+  .lib-item{border:1.5px solid var(--line);border-left:4px solid var(--forest-mid);border-radius:4px;background:var(--cream);margin-bottom:10px;padding:0;box-shadow:var(--shadow);}
+  .lib-item summary{cursor:pointer;padding:15px 18px;font-family:'Fraunces',serif;font-weight:600;color:var(--forest);font-size:16px;list-style:none;display:flex;align-items:center;gap:10px;}
+  .lib-item summary::-webkit-details-marker{display:none;}
+  .lib-item summary .ic{font-size:20px;filter:grayscale(.5) sepia(.3) brightness(.85) saturate(1.1);}
+  .lib-item summary .car{margin-left:auto;font-family:'Public Sans',sans-serif;color:var(--gold);font-weight:700;transition:.15s;}
+  .lib-item[open] summary .car{transform:rotate(90deg);}
+  .lib-item .lib-body{padding:0 18px 17px 48px;font-size:14.5px;color:var(--ink-soft);}
+  .lib-item .lib-body p{margin:0;}
+  .lib-photo{margin:0 0 12px;}
+  .lib-photo img{width:100%;max-width:520px;border-radius:4px;display:block;border:1.5px solid var(--line);}
+  .lib-photo figcaption{font-size:11px;color:var(--ink-soft);margin-top:5px;font-style:italic;}
+  .lib-photo-missing{width:100%;max-width:520px;padding:16px;text-align:center;border:1.5px dashed var(--line);border-radius:4px;font-size:12.5px;color:var(--ink-soft);font-style:italic;background:var(--beige);}
+  .lib-item .tag-row{padding:0 18px 14px 48px;display:flex;flex-wrap:wrap;gap:5px;margin-top:-6px;}
+  .crop-tag{font-size:10.5px;font-weight:600;color:var(--navy);background:#EAF0F5;border:1px solid #C7D4DE;border-radius:3px;padding:2px 7px;text-transform:uppercase;letter-spacing:.03em;}
+
+  footer{border-top:3px solid var(--gold);margin-top:34px;padding:22px 0 40px;font-size:13.5px;color:var(--ink-soft);}
+  footer .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;}
+  footer .foot-links a{color:var(--navy);text-decoration:underline;}
+
+  @media (max-width:600px){
+    .masthead-inner{padding:36px 20px 26px;gap:12px;}
+    .emblem{width:58px;height:58px;}
+    .wordmark .brand{font-size:22px;}
+    .lib-item .lib-body, .lib-item .tag-row{padding-left:18px;}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Pest & Disease Library — Scout & Spray",
+  "description": "Background on the biology and conditions behind common garden pests and plant diseases.",
+  "url": "https://daggabarbie-prog.github.io/Scout-Spray/library.html"
+}
+</script>
+</head>
+<body>
+<header class="site masthead-photo masthead-library">
+  <div class="masthead-inner">
+    <a href="index.html" style="display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;">
+      <img class="emblem" src="images/brand/logo-120.png" alt="Scout & Spray emblem">
+      <div class="wordmark">
+        <h1 class="brand">Scout & Spray</h1>
+        <p class="tagline">Smarter Scouting. Targeted Solutions. Healthier Crops.</p>
+      </div>
+    </a>
+  </div>
+  <nav class="sitenav">
+    <div class="sitenav-inner">
+      <a href="my-farms.html#plannerSection">Planner</a>
+      <a href="library.html" class="active">Pest &amp; Disease Library</a>
+      <a href="labels.html">Reading Labels</a>
+      <a href="my-farms.html">My Farms</a>
+      <a href="game.html">Maize Dash</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Pest &amp; Disease Library</h1>
+    <p>Background on the biology and conditions behind each pest and disease in the planner — why they spread, what favors them, and what actually interrupts them, beyond just what to spray.</p>
+  </div>
+
+  <div class="filter-row">
+    <input type="text" id="libSearch" placeholder="Search by name, symptom, or crop (e.g. \"tomato\", \"powdery\")">
+  </div>
+
+  <div class="risk-banner" id="riskBanner"></div>
+
+  <div id="libraryList">
+<div id="staticLibraryFallback" aria-hidden="false">
+<p class="lede" style="color:var(--ink-soft);font-size:14px;margin:0 0 16px;">A quick-reference summary of every entry below — search above narrows this to a live, filterable view once the page finishes loading.</p>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐜 Aphids</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Clusters of tiny soft-bodied insects under leaves; sticky honeydew residue; curling new growth.</em></p>
+<p style="font-size:14.5px;margin:0;">Aphids reproduce fast in mild, mild-humidity weather — a single female can found a colony of hundreds within weeks, often without mating. They favor tender new growth, which is why curling tips are usually the first sign. Their honeydew waste also attracts ants and can grow sooty mold. Encouraging ladybeetles and lacewings, or a strong water spray to knock colonies down, often reduces spray frequency needed.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🦋 Whitefly</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Tiny white flying insects that scatter when the plant is disturbed; sticky leaves; yellowing.</em></p>
+<p style="font-size:14.5px;margin:0;">Whitefly populations explode in warm greenhouse-like conditions and can overwinter on nearby weeds or houseplants, which is why outbreaks often reappear season after season in the same bed. Adults are the visible flying stage, but eggs and nymphs on leaf undersides are what most sprays need to reach. Yellow sticky traps help monitor pressure between treatments.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🕷️ Spider Mites</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Fine webbing on leaf undersides; stippled yellow or bronze speckling on leaves.</em></p>
+<p style="font-size:14.5px;margin:0;">Spider mites are not insects but arachnids, and hot, dry, dusty conditions are their favorite environment — populations can double in days during a summer heat wave. They feed by piercing individual plant cells, which is what produces the fine stippled speckling before webbing becomes visible. Regular misting or hosing down foliage disrupts them more than most people expect.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🪲 Japanese Beetles</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Metallic green-and-copper beetles skeletonizing leaves, leaving only the veins.</em></p>
+<p style="font-size:14.5px;margin:0;">Adult beetles emerge from the soil in early-to-mid summer and release an aggregation pheromone, so the first beetles on a plant tend to attract more — checking and removing them daily in the first week of an outbreak measurably reduces the total population. Their grubs also damage lawns over winter, so beetle pressure often correlates with turf health nearby.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐛 Cabbage Worms</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Green caterpillars chewing large ragged holes in cabbage-family leaves.</em></p>
+<p style="font-size:14.5px;margin:0;">These are the larvae of small white or yellow butterflies that lay eggs directly on brassica leaves, so floating row cover during the adult flight period can prevent an infestation before it starts. The caterpillars are colored to match the leaf, which is why damage is often noticed before the culprit is spotted.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🪳 Squash Bugs</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Bronze-gray flat-backed bugs at the base of vines; wilting, blackened leaves.</em></p>
+<p style="font-size:14.5px;margin:0;">Squash bugs inject a toxin while feeding that causes vines to wilt and blacken even before the insect population looks large, and they hide in mulch and plant debris at the base of the plant during the day. Checking under leaves for their bronze egg clusters and crushing them is one of the most effective non-chemical controls available.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐌 Slugs &amp; Snails</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Irregular holes in leaves and silvery slime trails, worst after rain or at night.</em></p>
+<p style="font-size:14.5px;margin:0;">Slugs and snails need moisture to move and feed, which is why damage is almost always worse after rain or irrigation and why they're rarely seen at midday. They shelter under mulch, boards, and pots during dry daylight hours. Reducing daytime hiding spots near vulnerable seedlings often cuts damage as much as any spray or bait.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🍂 Powdery Mildew</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>White powdery coating on leaves and stems, usually starting on older growth.</em></p>
+<p style="font-size:14.5px;margin:0;">Unlike most fungal diseases, powdery mildew doesn't need free water on the leaf to spread — it thrives in humid air with dry leaf surfaces, which is why it often appears even in dry spells. Good airflow from proper plant spacing and morning watering (so leaves dry by afternoon) reduces the conditions it needs.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🥀 Blight</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Dark, water-soaked spots on leaves and stems that spread quickly and rot fruit.</em></p>
+<p style="font-size:14.5px;margin:0;">Blight spreads fastest in cool, wet weather and moves quickly from splashed soil onto lower leaves, which is why mulching and watering at the base of the plant (rather than overhead) meaningfully slows it. Once established it can move through a planting in days, so preventive fungicide timing matters more than curative treatment after symptoms appear.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">⚫ Black Spot</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Round black spots with fringed edges on rose leaves, followed by yellowing and leaf drop.</em></p>
+<p style="font-size:14.5px;margin:0;">Black spot spores need several hours of continuous leaf wetness to infect, so overhead watering in the evening — when leaves stay damp overnight — is one of the most common causes of a recurring outbreak. Removing and disposing of fallen infected leaves each season reduces the spore load available to reinfect new growth.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐚 Scale</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Small immobile bumps on stems and leaf undersides; sticky residue; weak growth.</em></p>
+<p style="font-size:14.5px;margin:0;">Scale insects settle in one spot and grow a waxy protective shell shortly after hatching, which is why sprays only reliably work during the brief mobile "crawler" stage before that shell forms. Established scale is often better managed with a smothering horticultural oil than a contact spray, since the shell blocks most direct-contact products.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🦟 Thrips</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Silvery streaks or speckling on leaves and flowers; tiny slender insects when disturbed.</em></p>
+<p style="font-size:14.5px;margin:0;">Thrips feed by rasping the leaf surface and drinking the released cell contents, which produces the silvery scarring typical of an infestation, and they can also spread plant viruses between crops. They hide deep in flower buds and leaf folds during the day, so thorough spray coverage of those spots matters more than frequency.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐛 Tomato Hornworm</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Large green caterpillar with a horn-like tail, stripping tomato foliage overnight.</em></p>
+<p style="font-size:14.5px;margin:0;">Hornworms are large but extremely well camouflaged, so most gardeners find the damage — entire branches stripped overnight — well before they find the caterpillar itself. If you spot small white oval cocoons on a hornworm's back, leave it in place: those are parasitic wasp larvae that will control future generations.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐞 Cucumber Beetle</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Yellow-and-black striped or spotted beetles chewing leaves and transmitting wilt disease.</em></p>
+<p style="font-size:14.5px;margin:0;">Beyond the direct feeding damage, cucumber beetles are the primary carrier of bacterial wilt, a disease that can kill a plant within days of the wilt symptoms starting — which is why beetle control on cucurbits matters even at low beetle numbers. Floating row cover until flowering is one of the more effective preventive steps.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">✨ Flea Beetle</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Tiny beetles that jump like fleas, leaving many small "shotgun" holes in leaves.</em></p>
+<p style="font-size:14.5px;margin:0;">Flea beetles do the most damage to young seedlings — a level of "shotgun hole" feeding that a mature plant shrugs off can stunt or kill a seedling — so protecting transplants in their first few weeks matters more than treating established plants. They're most active on warm, sunny afternoons.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐛 Fall Armyworm</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Window-pane feeding on young whorl leaves, progressing to large ragged holes; larvae have a pale inverted-Y mark on the head.</em></p>
+<p style="font-size:14.5px;margin:0;">Fall armyworm is one of the fastest-spreading field crop pests worldwide — moths migrate long distances and a single generation can move through a region in weeks. Young larvae scrape a "window-pane" pattern into whorl leaves before older larvae move to full-thickness feeding, often hiding deep in the whorl where sprays struggle to reach them. Scouting the whorl itself, not just the outer leaves, is what actually catches an outbreak early.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🌽 Corn Earworm / Cotton Bollworm</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Larvae feed directly on corn silks and ear tips, or bore into cotton squares and bolls; same species, different crop.</em></p>
+<p style="font-size:14.5px;margin:0;">This is the same insect under two common names depending on which crop it's found on. On corn, larvae travel down the silk channel to the ear tip, opening damaged kernels to mold and rot. On cotton, they bore directly into squares and bolls, leaving a round entry hole. Because it's highly mobile and resistant to several insecticide classes, timing sprays to egg hatch — before larvae tunnel out of reach — matters more than product choice alone.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐜 Corn Leaf Aphid</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Blue-gray aphids clustering in the whorl and tassel; sticky honeydew; can spread mosaic virus.</em></p>
+<p style="font-size:14.5px;margin:0;">Corn leaf aphid colonies build up inside the whorl where they're shielded from both weather and contact sprays, often going unnoticed until the tassel emerges covered in aphids and honeydew. Beyond direct feeding damage, they transmit Maize Dwarf Mosaic Virus, so an aphid outbreak is worth treating even when the population itself looks tolerable.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🍂 Northern Corn Leaf Blight</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Long, cigar-shaped gray-green to tan lesions on leaves that coalesce into large dead patches.</em></p>
+<p style="font-size:14.5px;margin:0;">The cigar-shaped lesions start as narrow tan streaks running parallel to the leaf veins, then expand and merge until entire leaves die back. Infection is most damaging when it reaches the leaves above the ear during or shortly after flowering, since that's when the plant most needs healthy leaf area to fill grain. Wet, humid weather and continuous corn planting (no rotation) both favor buildup of the fungus in field residue.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🟤 Common Rust (Corn)</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Small reddish-brown powdery pustules scattered on both leaf surfaces.</em></p>
+<p style="font-size:14.5px;margin:0;">Common rust usually shows up after silking as small brick-red pustules that erupt through the leaf surface on both sides — a helpful distinguishing feature, since most other corn leaf diseases favor one side. It rarely causes serious yield loss in field corn but can be more damaging on sweet corn hybrids, especially those planted late or grown in cooler summers.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐜 Soybean Aphid</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Small yellow-green aphids clustering on stems and leaf undersides; honeydew, stunted growth.</em></p>
+<p style="font-size:14.5px;margin:0;">Soybean aphid populations can double in under three days under warm, dry conditions, which is why fields can look clean on one scouting trip and be covered in aphids a week later. They're also an invasive species in North America with no long co-evolved natural enemies, so beneficial-insect control alone often isn't enough once a population takes hold.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐞 Bean Leaf Beetle</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Reddish, yellow, or tan beetles with a black triangle behind the head; round holes in leaves, scarred pods.</em></p>
+<p style="font-size:14.5px;margin:0;">Bean leaf beetle color and spot pattern vary a lot between individuals, but the black triangular mark just behind the head stays consistent and is the most reliable way to identify it. Overwintering adults are the ones that do the earliest damage, feeding on cotyledons and young leaves as soon as soybeans emerge, and the beetle is also an efficient vector of Bean Pod Mottle Virus.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🟩 Stink Bug</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Shield-shaped bugs piercing developing pods or bolls; shriveled, discolored, or aborted seed.</em></p>
+<p style="font-size:14.5px;margin:0;">Stink bugs feed with a needle-like mouthpart that punctures the pod or boll wall to reach the seed inside, so the visible damage — shriveled or discolored seed — often shows up well after the feeding itself happened. Because damage is internal, scouting by sweep net or shake cloth catches an outbreak earlier than looking for visible plant damage.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🍄 White Mold (Sclerotinia Stem/Head Rot)</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Bleached, water-soaked stem or head lesions with white cottony fungal growth, usually at flowering.</em></p>
+<p style="font-size:14.5px;margin:0;">This is the same fungus behind both soybean white mold and sunflower Sclerotinia head rot — a soilborne pathogen that can persist in a field for years as hard black survival structures called sclerotia. Infection nearly always starts at flowering, when fallen petals loaded with spores lodge in leaf axils or on the developing head and stay wet long enough to germinate. Wide row spacing and lower plant populations, which improve airflow and drying, do more to prevent it than any spray applied after symptoms appear.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🟡 Sudden Death Syndrome</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Interveinal yellowing and browning on leaves; blue fungal growth visible on roots when dug up.</em></p>
+<p style="font-size:14.5px;margin:0;">The leaf symptoms of SDS — yellow blotches between the veins that later turn brown while the veins themselves stay green — are actually caused by a toxin the root-infecting fungus produces, not by the fungus itself reaching the leaves. Because of that, there is no effective foliar spray for this disease; management depends entirely on resistant varieties, seed treatments applied before planting, and reducing soil compaction that stresses roots.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🟠 Leaf Rust (Wheat)</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Small round orange-brown pustules scattered on the upper leaf surface.</em></p>
+<p style="font-size:14.5px;margin:0;">Leaf rust is the most common and widespread of the three wheat rusts, arriving on wind-borne spores that can travel hundreds of kilometers from an infected field. It typically causes less damage per infection than stem or stripe rust, but its sheer frequency means it adds up to the largest cumulative yield loss of the three in most growing regions.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🟡 Stripe Rust (Wheat)</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Bright yellow-orange pustules arranged in narrow stripes running along the leaf veins.</em></p>
+<p style="font-size:14.5px;margin:0;">Stripe rust favors cool, moist conditions and has become steadily more common and more aggressive across many wheat regions since the early 2000s, including areas that historically saw little of it. The stripe pattern — pustules lined up along the veins rather than scattered — is what separates it from leaf rust at a glance, and severe early infection can stunt the whole plant, not just the leaves.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🌾 Fusarium Head Blight (Scab)</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Premature bleaching of individual spikelets in an otherwise still-green head.</em></p>
+<p style="font-size:14.5px;margin:0;">Fusarium head blight infects during flowering in warm, humid weather and produces a very distinctive symptom: a few bleached, dead spikelets standing out against an otherwise healthy green head, rather than the whole head discoloring at once. Beyond the yield hit, infected kernels can carry vomitoxin, a mycotoxin that affects grain marketability — which is why timing a preventive fungicide application to flowering matters more than treating after symptoms show.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🦠 Wheat Streak Mosaic Virus</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Yellow-green mottling and streaking on leaves with stunted growth, worse near volunteer wheat.</em></p>
+<p style="font-size:14.5px;margin:0;">This virus is spread by wheat curl mites too small to see without magnification, and it survives between seasons on volunteer wheat and certain grasses that sprout after harvest. Destroying volunteer wheat before planting the next crop removes the mite's bridge between seasons and is a more reliable control than anything sprayed on the growing crop.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐜 Cereal Aphid</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Small aphids on leaves and stems; can vector Barley Yellow Dwarf, seen as yellow or red leaf-tip discoloration.</em></p>
+<p style="font-size:14.5px;margin:0;">Direct feeding damage from cereal aphids is usually minor — the bigger risk is what they carry. Barley Yellow Dwarf Virus, spread by aphid feeding, causes the yellow or reddish leaf-tip discoloration and stunting that often gets blamed on nutrient deficiency instead. Fall-planted wheat infected early in its life is hit hardest, since the plant carries the virus through the whole season.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🦋 Sunflower Moth</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Larvae tunnel and web inside developing seed heads; frass visible among the florets.</em></p>
+<p style="font-size:14.5px;margin:0;">Sunflower moth larvae feed hidden inside the developing head, webbing florets together with silk as they tunnel — damage that's easy to miss until the head is pulled apart. Moths are attracted to flowering fields from a distance, so timing any treatment to the bud-to-early-bloom window, before larvae get established inside the head, is far more effective than treating after bloom.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐞 Sunflower Beetle</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Striped beetles and humpbacked green larvae skeletonize leaves.</em></p>
+<p style="font-size:14.5px;margin:0;">Sunflower beetle is specific to Helianthus species, so it doesn't show up on other crops in a rotation, which makes crop rotation itself a genuinely effective control. Populations are often kept below damaging levels by natural predators like lady beetles and lacewings feeding on the eggs, so a spray decision is worth weighing against the natural enemies already present in the field.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">⚫ Phoma Black Stem</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Dark, shiny black lesions at the base of leaf petioles on the stem.</em></p>
+<p style="font-size:14.5px;margin:0;">Phoma black stem is the most common sunflower disease in many growing regions, but it's usually more cosmetic than costly — infections tend to stay superficial on the outside of the stem rather than girdling it. It becomes more of a concern when seed weevils create wounds that let the fungus travel further into the stalk than it otherwise would.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🟠 Sunflower Rust</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Small orange-brown pustules densely scattered across the leaf underside.</em></p>
+<p style="font-size:14.5px;margin:0;">Sunflower rust spreads fastest late in the season once the canopy closes and humidity builds up underneath it, which is also when the plant most needs its leaves intact to finish filling seed. Wide plant spacing and avoiding overhead irrigation both reduce the leaf-wetness duration the fungus needs to establish.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🟫 Tarnished Plant Bug</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Mottled brown-yellow bugs piercing squares and bolls; shed squares, damaged or discolored lint.</em></p>
+<p style="font-size:14.5px;margin:0;">Tarnished plant bug feeds on over half of all commercially grown crop plants, so cotton fields near flowering weeds, alfalfa, or other host crops tend to see pressure build as those alternate hosts dry down or get cut. Feeding on young squares causes them to be shed entirely, while feeding on bolls causes internal damage that isn't visible until the boll is opened.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🐜 Cotton Aphid</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Yellow-green to dark aphids on new growth; honeydew, sooty mold, can spread leafroll virus.</em></p>
+<p style="font-size:14.5px;margin:0;">Cotton aphid colonies build quickly on tender new growth and terminal buds, and the honeydew they produce coats leaves and open bolls in a sticky residue that promotes sooty mold and can stain lint. They're also the primary vector of Cotton Leafroll Dwarf Virus, a newer disease spreading through cotton-growing regions.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">🍂 Verticillium Wilt (Cotton)</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Yellowing and browning between leaf veins, starting on lower leaves; brown streaking inside the stem.</em></p>
+<p style="font-size:14.5px;margin:0;">Verticillium wilt is a soilborne fungus that blocks the plant's water-conducting tissue from the roots up, which is why symptoms appear as wilting and interveinal yellowing that climbs the plant over time rather than starting on new growth. There is no effective foliar spray for this disease — the fungus survives for years in the soil regardless of what's applied to the leaves, so management relies on partially resistant varieties, crop rotation away from cotton, and avoiding excess irrigation and nitrogen.</p>
+</article>
+<article style="padding:14px 0;border-bottom:1px solid var(--line);">
+<h3 style="font-size:16px;margin:0 0 4px;">⚫ Bacterial Blight (Cotton)</h3>
+<p style="font-size:14px;color:var(--ink-soft);margin:0 0 6px;"><em>Small angular water-soaked leaf spots that turn black; can spread to bolls.</em></p>
+<p style="font-size:14.5px;margin:0;">Bacterial blight spreads through splashing rain and irrigation water, and infected seed is one of the main ways it establishes in a new field in the first place, which is why using certified disease-free seed is one of the most effective preventive steps available. Lesions start as small angular spots bound by leaf veins before darkening, and severe infection can spread from leaves into the bolls themselves.</p>
+</article>
+</div>
+  </div>
+
+  <footer>
+    <div class="foot-links">
+      <a href="my-farms.html#plannerSection">Back to Planner</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="mailto:daggabarbie@gmail.com">Contact</a>
+    </div>
+    <span>&copy; <span id="yr"></span> Scout & Spray</span>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const CROPS = [
+    {id:'tomato', name:'Tomato', scale:'garden'},
+    {id:'pepper', name:'Pepper', scale:'garden'},
+    {id:'eggplant', name:'Eggplant', scale:'garden'},
+    {id:'cucumber', name:'Cucumber', scale:'garden'},
+    {id:'squash', name:'Squash & Zucchini', scale:'garden'},
+    {id:'brassica', name:'Cabbage & Broccoli', scale:'garden'},
+    {id:'leafygreens', name:'Lettuce & Leafy Greens', scale:'garden'},
+    {id:'beans', name:'Beans & Peas', scale:'garden'},
+    {id:'potato', name:'Potato', scale:'garden'},
+    {id:'roses', name:'Roses', scale:'garden'},
+    {id:'maize', name:'Maize (Corn)', scale:'field'},
+    {id:'soybean', name:'Soybean', scale:'field'},
+    {id:'wheat', name:'Wheat', scale:'field'},
+    {id:'sunflower', name:'Sunflower', scale:'field'},
+    {id:'cotton', name:'Cotton', scale:'field'}
+  ];
+  function cropNames(ids){ return ids.map(id => CROPS.find(c=>c.id===id).name); }
+  function cropScale(id){ const c = CROPS.find(c=>c.id===id); return c ? c.scale : 'garden'; }
+
+  const PESTS = [
+    {id:'aphids', name:'Aphids', icon:'🐜', sym:'Clusters of tiny soft-bodied insects under leaves; sticky honeydew residue; curling new growth.', crops:['tomato','pepper','leafygreens','beans','roses'], photo:'aphids', credit:'CC BY-SA 3.0, Wikimedia Commons',
+      info:'Aphids reproduce fast in mild, mild-humidity weather — a single female can found a colony of hundreds within weeks, often without mating. They favor tender new growth, which is why curling tips are usually the first sign. Their honeydew waste also attracts ants and can grow sooty mold. Encouraging ladybeetles and lacewings, or a strong water spray to knock colonies down, often reduces spray frequency needed.'},
+    {id:'whitefly', name:'Whitefly', icon:'🦋', sym:'Tiny white flying insects that scatter when the plant is disturbed; sticky leaves; yellowing.', crops:['tomato','pepper','eggplant','brassica'], photo:'whitefly', credit:'Public domain (USDA), Wikimedia Commons',
+      info:'Whitefly populations explode in warm greenhouse-like conditions and can overwinter on nearby weeds or houseplants, which is why outbreaks often reappear season after season in the same bed. Adults are the visible flying stage, but eggs and nymphs on leaf undersides are what most sprays need to reach. Yellow sticky traps help monitor pressure between treatments.'},
+    {id:'spidermites', name:'Spider Mites', icon:'🕷️', sym:'Fine webbing on leaf undersides; stippled yellow or bronze speckling on leaves.', crops:['tomato','eggplant','beans','roses'], photo:'spidermites', credit:'CSIRO ScienceImage, CC BY 3.0',
+      info:'Spider mites are not insects but arachnids, and hot, dry, dusty conditions are their favorite environment — populations can double in days during a summer heat wave. They feed by piercing individual plant cells, which is what produces the fine stippled speckling before webbing becomes visible. Regular misting or hosing down foliage disrupts them more than most people expect.'},
+    {id:'jbeetle', name:'Japanese Beetles', icon:'🪲', sym:'Metallic green-and-copper beetles skeletonizing leaves, leaving only the veins.', crops:['beans','roses'], photo:'jbeetle', credit:'CC BY-SA 3.0, Wikimedia Commons',
+      info:'Adult beetles emerge from the soil in early-to-mid summer and release an aggregation pheromone, so the first beetles on a plant tend to attract more — checking and removing them daily in the first week of an outbreak measurably reduces the total population. Their grubs also damage lawns over winter, so beetle pressure often correlates with turf health nearby.'},
+    {id:'cabbageworm', name:'Cabbage Worms', icon:'🐛', sym:'Green caterpillars chewing large ragged holes in cabbage-family leaves.', crops:['brassica'], photo:'cabbageworm', credit:'Simon Mannweiler, CC BY-SA 4.0',
+      info:'These are the larvae of small white or yellow butterflies that lay eggs directly on brassica leaves, so floating row cover during the adult flight period can prevent an infestation before it starts. The caterpillars are colored to match the leaf, which is why damage is often noticed before the culprit is spotted.'},
+    {id:'squashbug', name:'Squash Bugs', icon:'🪳', sym:'Bronze-gray flat-backed bugs at the base of vines; wilting, blackened leaves.', crops:['squash','cucumber'], photo:'squashbug', credit:'Pollinator, CC BY 2.5, Wikimedia Commons',
+      info:'Squash bugs inject a toxin while feeding that causes vines to wilt and blacken even before the insect population looks large, and they hide in mulch and plant debris at the base of the plant during the day. Checking under leaves for their bronze egg clusters and crushing them is one of the most effective non-chemical controls available.'},
+    {id:'slugs', name:'Slugs & Snails', icon:'🐌', sym:'Irregular holes in leaves and silvery slime trails, worst after rain or at night.', crops:['leafygreens','brassica','beans'], photo:'slugs', credit:'Zachi Evenor, CC BY 2.0',
+      info:'Slugs and snails need moisture to move and feed, which is why damage is almost always worse after rain or irrigation and why they\'re rarely seen at midday. They shelter under mulch, boards, and pots during dry daylight hours. Reducing daytime hiding spots near vulnerable seedlings often cuts damage as much as any spray or bait.'},
+    {id:'mildew', name:'Powdery Mildew', icon:'🍂', sym:'White powdery coating on leaves and stems, usually starting on older growth.', crops:['squash','cucumber','roses'], photo:'mildew', credit:'Dmitry Brant, CC BY-SA 4.0',
+      info:'Unlike most fungal diseases, powdery mildew doesn\'t need free water on the leaf to spread — it thrives in humid air with dry leaf surfaces, which is why it often appears even in dry spells. Good airflow from proper plant spacing and morning watering (so leaves dry by afternoon) reduces the conditions it needs.'},
+    {id:'blight', name:'Blight', icon:'🥀', sym:'Dark, water-soaked spots on leaves and stems that spread quickly and rot fruit.', crops:['tomato','potato'], photo:'blight', credit:'Scot Nelson, CC BY-SA 2.0',
+      info:'Blight spreads fastest in cool, wet weather and moves quickly from splashed soil onto lower leaves, which is why mulching and watering at the base of the plant (rather than overhead) meaningfully slows it. Once established it can move through a planting in days, so preventive fungicide timing matters more than curative treatment after symptoms appear.'},
+    {id:'blackspot', name:'Black Spot', icon:'⚫', sym:'Round black spots with fringed edges on rose leaves, followed by yellowing and leaf drop.', crops:['roses'], photo:'blackspot', credit:'Public domain, Wikimedia Commons',
+      info:'Black spot spores need several hours of continuous leaf wetness to infect, so overhead watering in the evening — when leaves stay damp overnight — is one of the most common causes of a recurring outbreak. Removing and disposing of fallen infected leaves each season reduces the spore load available to reinfect new growth.'},
+    {id:'scale', name:'Scale', icon:'🐚', sym:'Small immobile bumps on stems and leaf undersides; sticky residue; weak growth.', crops:['roses','tomato'], photo:'scale', credit:'Jeffrey W. Lotz, FDACS / Bugwood.org, CC BY 3.0 US',
+      info:'Scale insects settle in one spot and grow a waxy protective shell shortly after hatching, which is why sprays only reliably work during the brief mobile "crawler" stage before that shell forms. Established scale is often better managed with a smothering horticultural oil than a contact spray, since the shell blocks most direct-contact products.'},
+    {id:'thrips', name:'Thrips', icon:'🦟', sym:'Silvery streaks or speckling on leaves and flowers; tiny slender insects when disturbed.', crops:['pepper','tomato','brassica','roses'], photo:'thrips', credit:'Jesse Rorabaugh, CC0 1.0, Wikimedia Commons',
+      info:'Thrips feed by rasping the leaf surface and drinking the released cell contents, which produces the silvery scarring typical of an infestation, and they can also spread plant viruses between crops. They hide deep in flower buds and leaf folds during the day, so thorough spray coverage of those spots matters more than frequency.'},
+    {id:'hornworm', name:'Tomato Hornworm', icon:'🐛', sym:'Large green caterpillar with a horn-like tail, stripping tomato foliage overnight.', crops:['tomato','pepper','eggplant'], photo:'hornworm', credit:'Relic38, CC BY 3.0, Wikimedia Commons',
+      info:'Hornworms are large but extremely well camouflaged, so most gardeners find the damage — entire branches stripped overnight — well before they find the caterpillar itself. If you spot small white oval cocoons on a hornworm\'s back, leave it in place: those are parasitic wasp larvae that will control future generations.'},
+    {id:'cucbeetle', name:'Cucumber Beetle', icon:'🐞', sym:'Yellow-and-black striped or spotted beetles chewing leaves and transmitting wilt disease.', crops:['cucumber','squash'], photo:'cucbeetle', credit:'Jacy Lucier, CC BY-SA 4.0',
+      info:'Beyond the direct feeding damage, cucumber beetles are the primary carrier of bacterial wilt, a disease that can kill a plant within days of the wilt symptoms starting — which is why beetle control on cucurbits matters even at low beetle numbers. Floating row cover until flowering is one of the more effective preventive steps.'},
+    {id:'fleabeetle', name:'Flea Beetle', icon:'✨', sym:'Tiny beetles that jump like fleas, leaving many small "shotgun" holes in leaves.', crops:['eggplant','potato','brassica'], photo:'fleabeetle', credit:'Sanja565658, CC BY-SA 3.0',
+      info:'Flea beetles do the most damage to young seedlings — a level of "shotgun hole" feeding that a mature plant shrugs off can stunt or kill a seedling — so protecting transplants in their first few weeks matters more than treating established plants. They\'re most active on warm, sunny afternoons.'},
+
+    {id:'armyworm', name:'Fall Armyworm', icon:'🐛', sym:'Window-pane feeding on young whorl leaves, progressing to large ragged holes; larvae have a pale inverted-Y mark on the head.', crops:['maize'], photo:'armyworm', credit:'Ernani Zimmermann, CC BY-SA 4.0, Wikimedia Commons',
+      info:'Fall armyworm is one of the fastest-spreading field crop pests worldwide — moths migrate long distances and a single generation can move through a region in weeks. Young larvae scrape a "window-pane" pattern into whorl leaves before older larvae move to full-thickness feeding, often hiding deep in the whorl where sprays struggle to reach them. Scouting the whorl itself, not just the outer leaves, is what actually catches an outbreak early.'},
+    {id:'cornearworm', name:'Corn Earworm / Cotton Bollworm', icon:'🌽', sym:'Larvae feed directly on corn silks and ear tips, or bore into cotton squares and bolls; same species, different crop.', crops:['maize','cotton'], photo:'cornearworm', credit:'Eric Schmelz / USDA ARS, CC BY 2.0, Wikimedia Commons',
+      info:'This is the same insect under two common names depending on which crop it\'s found on. On corn, larvae travel down the silk channel to the ear tip, opening damaged kernels to mold and rot. On cotton, they bore directly into squares and bolls, leaving a round entry hole. Because it\'s highly mobile and resistant to several insecticide classes, timing sprays to egg hatch — before larvae tunnel out of reach — matters more than product choice alone.'},
+    {id:'cornleafaphid', name:'Corn Leaf Aphid', icon:'🐜', sym:'Blue-gray aphids clustering in the whorl and tassel; sticky honeydew; can spread mosaic virus.', crops:['maize'], photo:'cornleafaphid', credit:'CSIRO, Public domain, Wikimedia Commons',
+      info:'Corn leaf aphid colonies build up inside the whorl where they\'re shielded from both weather and contact sprays, often going unnoticed until the tassel emerges covered in aphids and honeydew. Beyond direct feeding damage, they transmit Maize Dwarf Mosaic Virus, so an aphid outbreak is worth treating even when the population itself looks tolerable.'},
+    {id:'nclb', name:'Northern Corn Leaf Blight', icon:'🍂', sym:'Long, cigar-shaped gray-green to tan lesions on leaves that coalesce into large dead patches.', crops:['maize'], photo:'nclb', credit:'Chroanch, CC BY-SA 4.0, Wikimedia Commons',
+      info:'The cigar-shaped lesions start as narrow tan streaks running parallel to the leaf veins, then expand and merge until entire leaves die back. Infection is most damaging when it reaches the leaves above the ear during or shortly after flowering, since that\'s when the plant most needs healthy leaf area to fill grain. Wet, humid weather and continuous corn planting (no rotation) both favor buildup of the fungus in field residue.'},
+    {id:'cornrust', name:'Common Rust (Corn)', icon:'🟤', sym:'Small reddish-brown powdery pustules scattered on both leaf surfaces.', crops:['maize'], photo:'cornrust', credit:'Daren Mueller, Iowa State University / Bugwood.org, CC BY 3.0 US',
+      info:'Common rust usually shows up after silking as small brick-red pustules that erupt through the leaf surface on both sides — a helpful distinguishing feature, since most other corn leaf diseases favor one side. It rarely causes serious yield loss in field corn but can be more damaging on sweet corn hybrids, especially those planted late or grown in cooler summers.'},
+
+    {id:'soybeanaphid', name:'Soybean Aphid', icon:'🐜', sym:'Small yellow-green aphids clustering on stems and leaf undersides; honeydew, stunted growth.', crops:['soybean'], photo:'soybeanaphid', credit:'Claudio Gratton, University of Wisconsin, Wikimedia Commons',
+      info:'Soybean aphid populations can double in under three days under warm, dry conditions, which is why fields can look clean on one scouting trip and be covered in aphids a week later. They\'re also an invasive species in North America with no long co-evolved natural enemies, so beneficial-insect control alone often isn\'t enough once a population takes hold.'},
+    {id:'beanleafbeetle', name:'Bean Leaf Beetle', icon:'🐞', sym:'Reddish, yellow, or tan beetles with a black triangle behind the head; round holes in leaves, scarred pods.', crops:['soybean','beans'], photo:'beanleafbeetle', credit:'Ryan Hodnett, CC BY-SA 4.0, Wikimedia Commons',
+      info:'Bean leaf beetle color and spot pattern vary a lot between individuals, but the black triangular mark just behind the head stays consistent and is the most reliable way to identify it. Overwintering adults are the ones that do the earliest damage, feeding on cotyledons and young leaves as soon as soybeans emerge, and the beetle is also an efficient vector of Bean Pod Mottle Virus.'},
+    {id:'stinkbug', name:'Stink Bug', icon:'🟩', sym:'Shield-shaped bugs piercing developing pods or bolls; shriveled, discolored, or aborted seed.', crops:['soybean','cotton'], photo:'stinkbug', credit:'Gb89.2, CC BY-SA 4.0, Wikimedia Commons',
+      info:'Stink bugs feed with a needle-like mouthpart that punctures the pod or boll wall to reach the seed inside, so the visible damage — shriveled or discolored seed — often shows up well after the feeding itself happened. Because damage is internal, scouting by sweep net or shake cloth catches an outbreak earlier than looking for visible plant damage.'},
+    {id:'whitemold', name:'White Mold (Sclerotinia Stem/Head Rot)', icon:'🍄', sym:'Bleached, water-soaked stem or head lesions with white cottony fungal growth, usually at flowering.', crops:['soybean','sunflower'], photo:'whitemold', credit:'Rasbak, CC BY-SA / GFDL, Wikimedia Commons',
+      info:'This is the same fungus behind both soybean white mold and sunflower Sclerotinia head rot — a soilborne pathogen that can persist in a field for years as hard black survival structures called sclerotia. Infection nearly always starts at flowering, when fallen petals loaded with spores lodge in leaf axils or on the developing head and stay wet long enough to germinate. Wide row spacing and lower plant populations, which improve airflow and drying, do more to prevent it than any spray applied after symptoms appear.'},
+    {id:'sds', name:'Sudden Death Syndrome', icon:'🟡', sym:'Interveinal yellowing and browning on leaves; blue fungal growth visible on roots when dug up.', crops:['soybean'], photo:'sds', credit:'Daren Mueller, Iowa State University / Bugwood.org, CC BY 3.0',
+      info:'The leaf symptoms of SDS — yellow blotches between the veins that later turn brown while the veins themselves stay green — are actually caused by a toxin the root-infecting fungus produces, not by the fungus itself reaching the leaves. Because of that, there is no effective foliar spray for this disease; management depends entirely on resistant varieties, seed treatments applied before planting, and reducing soil compaction that stresses roots.'},
+
+    {id:'leafrust', name:'Leaf Rust (Wheat)', icon:'🟠', sym:'Small round orange-brown pustules scattered on the upper leaf surface.', crops:['wheat'], photo:'leafrust', credit:'Donald Groth, LSU AgCenter / Bugwood.org, CC BY 3.0',
+      info:'Leaf rust is the most common and widespread of the three wheat rusts, arriving on wind-borne spores that can travel hundreds of kilometers from an infected field. It typically causes less damage per infection than stem or stripe rust, but its sheer frequency means it adds up to the largest cumulative yield loss of the three in most growing regions.'},
+    {id:'striperust', name:'Stripe Rust (Wheat)', icon:'🟡', sym:'Bright yellow-orange pustules arranged in narrow stripes running along the leaf veins.', crops:['wheat'], photo:'striperust', credit:'Howard F. Schwartz, Colorado State University / Bugwood.org, CC BY 3.0',
+      info:'Stripe rust favors cool, moist conditions and has become steadily more common and more aggressive across many wheat regions since the early 2000s, including areas that historically saw little of it. The stripe pattern — pustules lined up along the veins rather than scattered — is what separates it from leaf rust at a glance, and severe early infection can stunt the whole plant, not just the leaves.'},
+    {id:'fhb', name:'Fusarium Head Blight (Scab)', icon:'🌾', sym:'Premature bleaching of individual spikelets in an otherwise still-green head.', crops:['wheat'], photo:'fhb', credit:'Howard F. Schwartz, Colorado State University / Bugwood.org, CC BY 3.0',
+      info:'Fusarium head blight infects during flowering in warm, humid weather and produces a very distinctive symptom: a few bleached, dead spikelets standing out against an otherwise healthy green head, rather than the whole head discoloring at once. Beyond the yield hit, infected kernels can carry vomitoxin, a mycotoxin that affects grain marketability — which is why timing a preventive fungicide application to flowering matters more than treating after symptoms show.'},
+    {id:'wsmv', name:'Wheat Streak Mosaic Virus', icon:'🦠', sym:'Yellow-green mottling and streaking on leaves with stunted growth, worse near volunteer wheat.', crops:['wheat'], photo:'wsmv', credit:'Marie Langham, CC BY 3.0, Wikimedia Commons',
+      info:'This virus is spread by wheat curl mites too small to see without magnification, and it survives between seasons on volunteer wheat and certain grasses that sprout after harvest. Destroying volunteer wheat before planting the next crop removes the mite\'s bridge between seasons and is a more reliable control than anything sprayed on the growing crop.'},
+    {id:'cerealaphid', name:'Cereal Aphid', icon:'🐜', sym:'Small aphids on leaves and stems; can vector Barley Yellow Dwarf, seen as yellow or red leaf-tip discoloration.', crops:['wheat'], photo:'cerealaphid', credit:'Bildoj, CC BY-SA / GFDL, Wikimedia Commons',
+      info:'Direct feeding damage from cereal aphids is usually minor — the bigger risk is what they carry. Barley Yellow Dwarf Virus, spread by aphid feeding, causes the yellow or reddish leaf-tip discoloration and stunting that often gets blamed on nutrient deficiency instead. Fall-planted wheat infected early in its life is hit hardest, since the plant carries the virus through the whole season.'},
+
+    {id:'sunflowermoth', name:'Sunflower Moth', icon:'🦋', sym:'Larvae tunnel and web inside developing seed heads; frass visible among the florets.', crops:['sunflower'], photo:'sunflowermoth', credit:'Frank Peairs, Colorado State University / Bugwood.org, CC BY 3.0',
+      info:'Sunflower moth larvae feed hidden inside the developing head, webbing florets together with silk as they tunnel — damage that\'s easy to miss until the head is pulled apart. Moths are attracted to flowering fields from a distance, so timing any treatment to the bud-to-early-bloom window, before larvae get established inside the head, is far more effective than treating after bloom.'},
+    {id:'sunflowerbeetle', name:'Sunflower Beetle', icon:'🐞', sym:'Striped beetles and humpbacked green larvae skeletonize leaves.', crops:['sunflower'], photo:'sunflowerbeetle', credit:'Frank Peairs, Colorado State University / Bugwood.org, CC BY 3.0',
+      info:'Sunflower beetle is specific to Helianthus species, so it doesn\'t show up on other crops in a rotation, which makes crop rotation itself a genuinely effective control. Populations are often kept below damaging levels by natural predators like lady beetles and lacewings feeding on the eggs, so a spray decision is worth weighing against the natural enemies already present in the field.'},
+    {id:'phomablackstem', name:'Phoma Black Stem', icon:'⚫', sym:'Dark, shiny black lesions at the base of leaf petioles on the stem.', crops:['sunflower'], photo:'phomablackstem', credit:'Howard F. Schwartz, Colorado State University / Bugwood.org, CC BY 3.0',
+      info:'Phoma black stem is the most common sunflower disease in many growing regions, but it\'s usually more cosmetic than costly — infections tend to stay superficial on the outside of the stem rather than girdling it. It becomes more of a concern when seed weevils create wounds that let the fungus travel further into the stalk than it otherwise would.'},
+    {id:'sunflowerrust', name:'Sunflower Rust', icon:'🟠', sym:'Small orange-brown pustules densely scattered across the leaf underside.', crops:['sunflower'], photo:'sunflowerrust', credit:'Howard F. Schwartz, Colorado State University / Bugwood.org, CC BY 3.0',
+      info:'Sunflower rust spreads fastest late in the season once the canopy closes and humidity builds up underneath it, which is also when the plant most needs its leaves intact to finish filling seed. Wide plant spacing and avoiding overhead irrigation both reduce the leaf-wetness duration the fungus needs to establish.'},
+
+    {id:'lygus', name:'Tarnished Plant Bug', icon:'🟫', sym:'Mottled brown-yellow bugs piercing squares and bolls; shed squares, damaged or discolored lint.', crops:['cotton'], photo:'lygus', credit:'Kaldari, CC0 1.0, Wikimedia Commons',
+      info:'Tarnished plant bug feeds on over half of all commercially grown crop plants, so cotton fields near flowering weeds, alfalfa, or other host crops tend to see pressure build as those alternate hosts dry down or get cut. Feeding on young squares causes them to be shed entirely, while feeding on bolls causes internal damage that isn\'t visible until the boll is opened.'},
+    {id:'cottonaphid', name:'Cotton Aphid', icon:'🐜', sym:'Yellow-green to dark aphids on new growth; honeydew, sooty mold, can spread leafroll virus.', crops:['cotton'], photo:'cottonaphid', credit:'Dr Lewis Wilson, CSIRO, CC BY 3.0, Wikimedia Commons',
+      info:'Cotton aphid colonies build quickly on tender new growth and terminal buds, and the honeydew they produce coats leaves and open bolls in a sticky residue that promotes sooty mold and can stain lint. They\'re also the primary vector of Cotton Leafroll Dwarf Virus, a newer disease spreading through cotton-growing regions.'},
+    {id:'verticillium', name:'Verticillium Wilt (Cotton)', icon:'🍂', sym:'Yellowing and browning between leaf veins, starting on lower leaves; brown streaking inside the stem.', crops:['cotton'], photo:'verticillium', credit:'Clemson University Extension Slide Series / Bugwood.org, CC BY 3.0',
+      info:'Verticillium wilt is a soilborne fungus that blocks the plant\'s water-conducting tissue from the roots up, which is why symptoms appear as wilting and interveinal yellowing that climbs the plant over time rather than starting on new growth. There is no effective foliar spray for this disease — the fungus survives for years in the soil regardless of what\'s applied to the leaves, so management relies on partially resistant varieties, crop rotation away from cotton, and avoiding excess irrigation and nitrogen.'},
+    {id:'bacterialblight', name:'Bacterial Blight (Cotton)', icon:'⚫', sym:'Small angular water-soaked leaf spots that turn black; can spread to bolls.', crops:['cotton'], photo:'bacterialblight', credit:'Clemson University Extension Slide Series / Bugwood.org, CC BY 3.0',
+      info:'Bacterial blight spreads through splashing rain and irrigation water, and infected seed is one of the main ways it establishes in a new field in the first place, which is why using certified disease-free seed is one of the most effective preventive steps available. Lesions start as small angular spots bound by leaf veins before darkening, and severe infection can spread from leaves into the bolls themselves.'}
+  ];
+
+  const libraryList = document.getElementById('libraryList');
+
+  // Risk percentage per entry, added 2026-11-16 -- reads the same last-searched-location weather
+  // My Farms already saves (via js/pest-risk.js's localStorage mirror), rather than this page
+  // having its own separate location picker. See js/pest-risk.js for where each pest's own
+  // formula comes from and the honesty caveats around it.
+  function riskLevelClass(pct){
+    if(pct >= 60) return 'risk-high';
+    if(pct >= 30) return 'risk-mid';
+    return 'risk-low';
+  }
+  function minutesAgoText(savedAt){
+    const mins = Math.round((Date.now() - savedAt) / 60000);
+    if(mins < 1) return 'just now';
+    if(mins < 60) return `${mins} min ago`;
+    const hrs = Math.round(mins/60);
+    if(hrs < 24) return `${hrs}h ago`;
+    const days = Math.round(hrs/24);
+    return `${days}d ago`;
+  }
+  function renderRiskBanner(weather){
+    const banner = document.getElementById('riskBanner');
+    if(!banner) return;
+    if(!weather || typeof weather.humidityToday !== 'number'){
+      banner.innerHTML = `Each entry below can show how likely today's conditions are to favor it at your own place &mdash; <a href="my-farms.html">search a location on My Farms</a> first to turn that on.`;
+      return;
+    }
+    const place = weather.placeName || 'your last searched location';
+    banner.innerHTML = `Showing live risk for <strong>${place}</strong> (${minutesAgoText(weather.savedAt)}) &mdash; a same-day computed proxy from real weather, not an official forecast. <a href="my-farms.html">Change location</a>`;
+  }
+
+  function renderLibrary(filter=''){
+    const f = filter.trim().toLowerCase();
+    const weather = window.PestRisk ? window.PestRisk.loadLastWeather() : null;
+    renderRiskBanner(weather);
+    libraryList.innerHTML = '';
+    PESTS.filter(p=>{
+      if(!f) return true;
+      const cropText = cropNames(p.crops).join(' ').toLowerCase();
+      return p.name.toLowerCase().includes(f) || p.sym.toLowerCase().includes(f) || p.info.toLowerCase().includes(f) || cropText.includes(f);
+    }).forEach(p=>{
+      const d = document.createElement('details');
+      d.className = 'lib-item';
+      const tags = cropNames(p.crops).map(n=>`<span class="crop-tag">${n}</span>`).join('');
+      const photoBlock = p.photo
+        ? `<figure class="lib-photo"><img src="images/pests/${p.photo}-wide.jpg" alt="${p.name}" loading="lazy"><figcaption>Photo credit: ${p.credit}</figcaption></figure>`
+        : `<div class="lib-photo lib-photo-missing">No photo available yet</div>`;
+      let badge = '';
+      if(weather && typeof weather.humidityToday === 'number' && window.PestRisk){
+        const pct = window.PestRisk.getPestRiskPercent(p.id, weather.humidityToday, weather.tMax, weather.rainToday);
+        if(typeof pct === 'number'){
+          badge = `<span class="risk-badge ${riskLevelClass(pct)}" title="Computed proxy from today's weather at ${weather.placeName || 'your last searched location'} -- not an official forecast">${pct}% risk now</span>`;
+        }
+      }
+      d.innerHTML = `<summary><span class="ic">${p.icon}</span> ${p.name}${badge}<span class="car">▸</span></summary><div class="lib-body">${photoBlock}<p>${p.info}</p></div><div class="tag-row">${tags}</div>`;
+      libraryList.appendChild(d);
+    });
+  }
+  renderLibrary();
+  document.getElementById('libSearch').addEventListener('input', e=>renderLibrary(e.target.value));
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

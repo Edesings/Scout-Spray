@@ -1,0 +1,32 @@
+{
+  "name": "Scout & Spray",
+  "short_name": "Scout & Spray",
+  "description": "Smarter scouting, targeted treatment plans, and real-time pest, disease and weather risk maps for Southern African growers.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF3E6",
+  "theme_color": "#1A3524",
+  "lang": "en-ZA",
+  "icons": [
+    {
+      "src": "/images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

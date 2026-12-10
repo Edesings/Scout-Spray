@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scout & Spray — Pest, Spray & Crop-Stress Tools for Growers</title>
+<meta name="description" content="Scout & Spray's full toolkit for growers: a spray schedule planner, a pest & disease library, a guide to reading product labels, and a live weather/crop-stress tracker with saved-farm warnings.">
+<meta name="keywords" content="scout and spray, agricultural pest tools, spray schedule planner, pest and disease library, crop stress tracker, farm weather tracker, pesticide label reading, integrated pest management, farm spray calendar">
+<link rel="canonical" href="https://daggabarbie-prog.github.io/Scout-Spray/">
+<meta property="og:title" content="Scout & Spray — Pest, Spray & Crop-Stress Tools for Growers">
+<meta property="og:description" content="A spray schedule planner, pest & disease library, label-reading guide, and a live crop-stress tracker with saved-farm warnings — all in one place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daggabarbie-prog.github.io/Scout-Spray/">
+<meta property="og:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-homepage-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-homepage-logo.jpg">
+<meta name="twitter:title" content="Scout & Spray — Pest, Spray & Crop-Stress Tools">
+<meta name="twitter:description" content="A spray planner, pest library, label guide, and live crop-stress tracker — all in one place.">
+<link rel="icon" type="image/png" href="images/brand/favicon-64.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1A3524">
+<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- jsdelivr, not cdnjs — cdnjs has never actually hosted d3-delaunay at any version (confirmed
+     live earlier this session, a real 404 at every version tried). Used for the national view's
+     Voronoi regions below. -->
+<script src="https://cdn.jsdelivr.net/npm/d3-delaunay@6/dist/d3-delaunay.min.js"></script>
+<!-- Turf.js, pinned to v6 (not v7 — v7 changed turf.intersect's call signature to take a
+     FeatureCollection instead of two plain features, which would silently break the code below).
+     Used to clip each Voronoi cell to the real province/country shapes of the whole Southern
+     Africa region (South Africa's 9 provinces plus Namibia/Botswana/Zimbabwe/Mozambique/
+     Lesotho/Eswatini), so colored regions never bleed into the ocean or past a real border — a
+     real, confirmed bug in the first Voronoi version, caught from a screenshot showing color
+     painted straight across the whole rectangular bounding box regardless of the real
+     coastline/border. -->
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+<link rel="stylesheet" href="css/map-engine.css">
+<script src="js/tier.js"></script>
+<script src="js/map-engine.js"></script>
+<style>
+  :root{
+    --beige:#D9BC90;
+    --cream:#FBF3E6;
+    --forest:#1A3524;
+    --forest-mid:#2C5738;
+    --navy:#123258;
+    --gold:#C79A3E;
+    --gold-light:#F0DBA0;
+    --rust:#8B4A2B;
+    --ink:#242A20;
+    --ink-soft:#5B6353;
+    --line:#C9A876;
+    --shadow: 0 4px 16px rgba(30,59,42,0.10);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--beige);color:var(--ink);font-family:'Public Sans',sans-serif;line-height:1.6;}
+  h1,h2,h3,.brand{font-family:'Fraunces',serif;font-weight:600;color:var(--forest);}
+  a{color:var(--navy);}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+
+  /* Top bar */
+  .topbar{background:var(--forest);border-bottom:3px solid var(--gold);display:flex;align-items:center;gap:12px;padding:12px 16px;position:relative;z-index:30;}
+  .hamburger{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;
+    width:38px;height:38px;border-radius:6px;font-size:18px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .hamburger:hover{background:rgba(255,255,255,.16);}
+  .topbar-emblem{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+  .topbar-brand{color:var(--cream);font-family:'Fraunces',serif;font-weight:600;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .topbar-tagline{display:none;}
+
+  /* Scope toggle row -- a dropdown, not 2 buttons, since 2026-11-14 ("view just one country")
+     turned this into 7 options (Local area + the whole region + 5 country/group presets):
+     confirmed with Eloise that a dropdown (matching the in-map layer-picker's own look) beats a
+     button row that would either wrap on a phone or crowd this strip. */
+  .scope-row{display:flex;gap:8px;padding:9px 16px;background:var(--forest-mid);position:relative;z-index:20;align-items:center;}
+  .scope-select{flex:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#F4EFE2;font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:5px;cursor:pointer;font-family:'Public Sans',sans-serif;}
+  .scope-select option{color:var(--ink);background:#fff;font-weight:600;}
+  .scope-select:disabled{opacity:.5;cursor:default;}
+  .scope-note{color:#B9C7B6;font-size:11.5px;align-self:center;margin-left:4px;}
+
+  /* Day scrubber -- a thin strip, not a section; empty (zero visible height) until the first
+     search actually resolves, same as it always has been. */
+  .day-scrubber-row{padding:8px 16px 0;}
+  .day-scrubber-row .filter-chip-row{margin:0;}
+
+  /* MAP-FIRST HOME SCREEN, 2026-10-20 (v3): matches the originally approved map-first layout
+     exactly -- the map fills the screen immediately below the scope row, full-bleed, no search
+     form, no heading, no upsell box between the scope row and the map. The only thing added on
+     top of the real engine map is a small search toggle (top-right corner) for looking up a
+     different town. Layer switching uses the engine's own built-in dropdown control (top-right
+     corner, same as my-farms.html) -- no page-level duplicate of that control's UI or its
+     Pro-gating logic. */
+  .map-wrap{position:relative;height:min(68vh,640px);min-height:380px;}
+  .map-wrap #stressMap{position:absolute;inset:0;height:100%;border-radius:0;border:none;margin:0;}
+
+  .map-search-toggle{
+    position:absolute;top:10px;right:10px;z-index:1200;width:38px;height:38px;border-radius:50%;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;
+    font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--forest);padding:0;
+  }
+  .map-search-panel{
+    position:absolute;top:56px;right:10px;left:10px;z-index:1200;background:#fff;border:1px solid var(--line);
+    border-radius:6px;box-shadow:var(--shadow);padding:10px;display:none;gap:8px;
+  }
+  .map-search-panel.open{display:flex;}
+  .map-search-panel .weather-search-wrap{flex:1;}
+
+  .map-fullscreen-toggle{
+    position:absolute;top:10px;right:56px;z-index:1200;width:38px;height:38px;border-radius:50%;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;
+    font-size:15px;display:flex;align-items:center;justify-content:center;color:var(--forest);padding:0;
+  }
+
+  /* Map fullscreen ("arcade") mode, 2026-11-09 overnight -- mirrors game.html's fullscreen-mode
+     pattern: .map-wrap itself becomes the real Fullscreen API target and fills the viewport
+     edge-to-edge. #stressMap already fills .map-wrap via position:absolute;inset:0 above, so it
+     naturally expands to fit -- no change needed there. The "Menu" (top-right) and "Settings"
+     (top-left) buttons only appear once fullscreen is on: outside fullscreen the topbar's own
+     hamburger already covers "menu", and Settings has nothing to do yet. Because native
+     fullscreen only renders the fullscreened element's own subtree, #menuOverlay now lives inside
+     .map-wrap too (moved in the HTML, unchanged everywhere else it's used from). */
+  .map-wrap.fullscreen-mode{position:fixed;inset:0;z-index:2500;width:100vw;height:100vh;background:var(--forest-mid);}
+  .map-wrap.fullscreen-mode .map-fullscreen-toggle{display:none;}
+  .map-wrap.fullscreen-mode .map-search-toggle{right:56px;}
+
+  .map-menu-btn, .map-settings-btn{
+    position:absolute;z-index:2510;width:40px;height:40px;border-radius:50%;
+    background:rgba(18,30,20,.55);border:1px solid rgba(255,255,255,.35);box-shadow:var(--shadow);
+    cursor:pointer;font-size:17px;display:none;align-items:center;justify-content:center;color:#fff;padding:0;
+  }
+  .map-menu-btn:hover, .map-settings-btn:hover{background:rgba(18,30,20,.8);border-color:var(--gold);}
+  .map-menu-btn{top:10px;right:10px;}
+  .map-settings-btn{top:10px;left:10px;}
+  .map-wrap.fullscreen-mode .map-menu-btn, .map-wrap.fullscreen-mode .map-settings-btn{display:flex;}
+
+  .map-settings-modal{position:fixed;inset:0;background:rgba(18,30,20,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:2600;}
+  .map-settings-modal.open{display:flex;}
+  .map-settings-modal-inner{background:var(--cream);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.35);max-width:420px;width:100%;max-height:85vh;overflow-y:auto;padding:22px;text-align:left;}
+  .map-settings-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .map-settings-modal-header h3{margin:0;}
+  .map-settings-close{background:none;border:none;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-soft);padding:4px 6px;}
+  .map-settings-close:hover{color:var(--forest);}
+  .map-settings-intro{color:var(--ink-soft);font-size:13.5px;margin:0 0 16px;}
+
+  /* Hide only the engine's own built-in National/Local scope control -- the page-level scope-row
+     above the map already provides that, and having both would be a duplicate control. The
+     layer dropdown (StressLayerControl, top-right) is left visible/untouched here, same as
+     my-farms.html -- no page-level duplicate of it, no hiding of it either. */
+  .view-scope-control{display:none !important;}
+
+  .farms-teaser{margin:14px 16px 0;text-align:center;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .farms-teaser-btn{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:var(--cream);
+    border:none;padding:11px 26px;border-radius:4px;font-weight:600;font-size:14.5px;font-family:'Public Sans',sans-serif;
+    letter-spacing:.02em;text-decoration:none;cursor:pointer;}
+  .farms-teaser-btn:hover{background:var(--navy);}
+  .farms-teaser-btn[aria-expanded="true"]{background:var(--navy);}
+  .farms-teaser-btn .emoji{font-size:17px;}
+
+  /* Page-chrome CSS for the summary/share card below the map */
+  .section{background:var(--cream);border-top:4px solid var(--gold);border-radius:6px;box-shadow:var(--shadow);padding:24px 26px;margin-bottom:22px;}
+  .filter-chip-row{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;}
+  .filter-chip{background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;font-family:'Public Sans',sans-serif;}
+  .filter-chip:hover{border-color:var(--gold);}
+  .filter-chip.active{background:var(--forest);border-color:var(--forest);color:var(--cream);}
+  .btn{display:inline-block;background:var(--forest);color:var(--cream);border:none;padding:12px 24px;border-radius:4px;font-weight:600;font-size:14.5px;cursor:pointer;font-family:'Public Sans',sans-serif;letter-spacing:.02em;text-decoration:none;}
+  .btn:hover{background:var(--navy);}
+  .btn.secondary{background:transparent;color:var(--forest);border:1.5px solid var(--forest);}
+  .btn.secondary:hover{background:var(--forest);color:var(--cream);}
+  .btn.ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line);}
+  .btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  /* The share/export buttons now live inside the collapsible weather-summary panel, each styled
+     as its own full button -- same .farms-teaser-btn treatment as "My Farms"/"Weather Summary" --
+     rather than small text-only pills, per Eloise's "each platform gets a button like that" ask. */
+  #shareRow.btn-row{gap:10px;margin-top:14px;}
+  .weather-summary-panel{margin-top:2px;}
+  /* "Share Map" lives at the same top-level tier as the Weather Summary/My Farms buttons (not
+     buried inside the summary card below) because it shares a different thing: the summary's
+     share row sends the written weather summary; this one sends a picture of today's map for
+     the searched spot, built server-side (see netlify/functions/) since the live Leaflet map
+     itself can't be screenshotted in the browser -- the base-map tiles don't allow it. */
+  .share-map-panel{margin:10px 16px 0;text-align:center;}
+  .share-map-panel .btn-row{justify-content:center;margin-top:0;}
+  /* "What am I looking at?" moved from a <details> buried below the map into a 4th button in the
+     same .farms-teaser row as Weather Summary/Share Map/My Farms, 2026-10-22, per Eloise: "the
+     what am i looking at tab" was sitting too close to those buttons and didn't match their style
+     -- same toggle-panel treatment as Share Map, not a <details> disclosure anymore. */
+  .map-explainer-panel{margin:10px 16px 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+  .map-explainer-panel p.weather-note{margin-top:0;}
+
+  /* Hamburger overlay menu */
+  .menu-overlay{
+    position:fixed;inset:0;z-index:2000;background:rgba(20,35,25,.4);
+    opacity:0;pointer-events:none;transition:opacity .18s ease;
+  }
+  .menu-overlay.open{opacity:1;pointer-events:auto;}
+  .menu-panel{
+    position:absolute;top:0;left:0;right:0;background:var(--beige);border-bottom:3px solid var(--gold);
+    box-shadow:0 12px 24px rgba(0,0,0,.25);padding:18px 18px 14px;max-width:880px;margin:0 auto;
+    transform:translateY(-100%);transition:transform .22s ease;max-height:90vh;overflow-y:auto;
+  }
+  .menu-overlay.open .menu-panel{transform:translateY(0);}
+  .menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .menu-head h2{font-size:19px;margin:0;}
+  .menu-close{background:none;border:none;font-size:22px;color:var(--ink-soft);cursor:pointer;line-height:1;padding:4px;}
+  .tile-grid{display:flex;flex-direction:column;gap:14px;}
+  .tile{
+    position:relative;display:block;min-height:110px;border-radius:8px;overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid var(--line);text-decoration:none;
+  }
+  .tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block;}
+  .tile-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg, rgba(20,35,25,.85) 0%, rgba(20,35,25,.55) 55%, rgba(20,35,25,.12) 100%);}
+  .tile-inner{position:relative;z-index:2;height:100%;min-height:110px;display:flex;flex-direction:column;justify-content:center;padding:18px 22px;}
+  .tile-title{color:#fff;font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:0;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+  .tile-desc{color:var(--gold-light);font-size:12.5px;margin:5px 0 0;max-width:420px;text-shadow:0 1px 6px rgba(0,0,0,.5);}
+  .tile-badge{position:absolute;top:10px;right:14px;z-index:3;background:var(--gold);color:var(--forest);font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:20px;}
+  .tile-arrow{position:absolute;right:16px;bottom:13px;z-index:2;color:#fff;font-size:17px;opacity:.9;text-shadow:0 1px 5px rgba(0,0,0,.5);}
+
+  footer{border-top:3px solid var(--gold);margin-top:0;padding:22px 20px 40px;font-size:13.5px;color:var(--ink-soft);max-width:880px;margin-left:auto;margin-right:auto;}
+  footer .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;}
+  footer .foot-links a{color:var(--navy);text-decoration:underline;}
+  footer span#yr-line{display:block;}
+
+  /* TEST-ONLY tier switcher, 2026-10-21 -- deliberately styled nothing like the rest of the site
+     (amber/dashed, not forest-and-gold) so it reads as a dev tool, never as real site chrome.
+     See js/tier.js for why this exists instead of a real login. */
+  .tier-test-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff3cd;border-bottom:2px dashed #b8860b;padding:8px 16px;font-family:'Public Sans',sans-serif;font-size:12.5px;color:#5c4400;}
+  .tier-test-label{font-weight:700;white-space:nowrap;}
+  .tier-pill{background:#fff;border:1.5px solid #b8860b;color:#5c4400;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;cursor:pointer;font-family:'Public Sans',sans-serif;}
+  .tier-pill.active{background:#b8860b;color:#fff;}
+  .tier-test-note{font-size:11px;opacity:.8;}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Scout & Spray",
+  "description": "A toolkit for growers: a spray schedule planner, a pest & disease library, a guide to reading product labels, and a live weather/crop-stress tracker with saved-farm warnings.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "url": "https://daggabarbie-prog.github.io/Scout-Spray/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="tier-test-bar" id="tierTestBar">
+  <span class="tier-test-label">🧪 Testing &mdash; viewing as:</span>
+  <button type="button" class="tier-pill" data-tier="free">Free</button>
+  <button type="button" class="tier-pill" data-tier="pro">Pro</button>
+  <button type="button" class="tier-pill" data-tier="elite">Elite</button>
+  <span class="tier-test-note">Not a real account &mdash; for review only.</span>
+</div>
+
+<header class="topbar">
+  <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu">&#9776;</button>
+  <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;flex:1;min-width:0;">
+    <img class="topbar-emblem" src="images/brand/logo-120.png" alt="Scout & Spray emblem">
+    <span class="topbar-brand">Scout &amp; Spray</span>
+  </a>
+</header>
+
+<div class="scope-row">
+  <select class="scope-select" id="scopeSelect" aria-label="Map view"></select>
+  <span class="scope-note" id="scopeNote"></span>
+</div>
+
+<div class="day-scrubber-row">
+  <div class="filter-chip-row" id="dayScrubber"></div>
+</div>
+
+<div class="map-wrap">
+  <div id="mapControls">
+    <div id="stressMap"></div>
+  </div>
+
+  <button type="button" class="map-search-toggle" id="mapSearchToggle" aria-label="Search another town">&#128269;</button>
+  <div class="map-search-panel" id="mapSearchPanel">
+    <div class="weather-search-wrap">
+      <input type="text" id="weatherPlace" placeholder="Town or region…" autocomplete="off">
+      <div id="placeSuggestions" class="geo-suggest-list" hidden></div>
+    </div>
+    <button type="button" class="btn secondary" id="weatherBtn">Go</button>
+  </div>
+
+  <!-- Map fullscreen ("arcade mode"), 2026-11-09 overnight -- same architecture as game.html's
+       fullscreen: real Fullscreen API on .map-wrap itself, so everything needed while fullscreen
+       (the nav menu, the new settings shell) has to live inside this element's own subtree. The
+       Menu (top-right) and Settings (top-left) buttons only show up once fullscreen is on. -->
+  <button type="button" class="map-fullscreen-toggle" id="mapFullscreenToggle" aria-label="View map fullscreen">⛶</button>
+  <button type="button" class="map-menu-btn" id="mapMenuBtn" aria-label="Open menu">&#9776;</button>
+  <button type="button" class="map-settings-btn" id="mapSettingsBtn" aria-haspopup="dialog" aria-label="Map settings">⚙️</button>
+
+  <div class="map-settings-modal" id="mapSettingsModal" role="dialog" aria-modal="true" aria-label="Map settings">
+    <div class="map-settings-modal-inner">
+      <div class="map-settings-modal-header">
+        <h3>⚙️ Settings</h3>
+        <button type="button" class="map-settings-close" id="mapSettingsCloseBtn" aria-label="Close settings">&times;</button>
+      </div>
+      <!-- Deliberately just a shell for now -- what belongs in map settings hasn't been decided
+           yet. The one real, non-speculative thing to offer here is a way out of fullscreen. -->
+      <p class="map-settings-intro">More map settings are coming here soon.</p>
+      <button type="button" class="btn ghost" id="mapExitFullscreenBtn">↩ Exit Fullscreen</button>
+    </div>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-panel">
+      <div class="menu-head">
+        <h2>Where do you want to go?</h2>
+        <button type="button" class="menu-close" id="menuCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="tile-grid">
+
+        <a class="tile" href="my-farms.html">
+          <img class="tile-img" src="images/banners/masthead-my-farms.jpg" alt="My Farms banner">
+          <div class="tile-overlay"></div>
+          <span class="tile-badge">PRO</span>
+          <div class="tile-inner">
+            <p class="tile-title">My Farms</p>
+            <p class="tile-desc">Save your farms, track pest risk, and get warned when a condition you care about hits.</p>
+          </div>
+          <span class="tile-arrow">→</span>
+        </a>
+
+        <a class="tile" href="game.html">
+          <img class="tile-img" src="images/banners/masthead-planner.jpg" alt="Maize Dash banner">
+          <div class="tile-overlay"></div>
+          <div class="tile-inner">
+            <p class="tile-title">Maize Dash</p>
+            <p class="tile-desc">Harvest maize, dodge the obstacles, and chase your best score — a quick break between fields.</p>
+          </div>
+          <span class="tile-arrow">→</span>
+        </a>
+
+        <a class="tile" href="library.html">
+          <img class="tile-img" src="images/banners/masthead-library.jpg" alt="Pest & Disease Library banner">
+          <div class="tile-overlay"></div>
+          <div class="tile-inner">
+            <p class="tile-title">Pest &amp; Disease Library</p>
+            <p class="tile-desc">Look up a pest or disease by name, crop, or symptom.</p>
+          </div>
+          <span class="tile-arrow">→</span>
+        </a>
+
+        <a class="tile" href="labels.html">
+          <img class="tile-img" src="images/banners/masthead-labels.jpg" alt="Reading Labels banner">
+          <div class="tile-overlay"></div>
+          <div class="tile-inner">
+            <p class="tile-title">Reading Labels</p>
+            <p class="tile-desc">Make sense of signal words, IRAC/FRAC codes, REI and PHI on a real product label.</p>
+          </div>
+          <span class="tile-arrow">→</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="farms-teaser">
+  <button type="button" class="farms-teaser-btn" id="weatherSummaryToggle" aria-expanded="false"><span class="emoji">☀️</span> Weather Summary</button>
+  <button type="button" class="farms-teaser-btn" id="shareMapToggle" aria-expanded="false"><span class="emoji">🗺️</span> Share Map</button>
+  <a class="farms-teaser-btn" href="my-farms.html"><span class="emoji">🚜</span> My Farms</a>
+  <button type="button" class="farms-teaser-btn" id="explainerToggle" aria-expanded="false"><span class="emoji">❓</span> What am I looking at?</button>
+</div>
+
+<div id="shareMapPanel" class="share-map-panel" hidden>
+  <div class="btn-row" id="shareMapRow">
+    <button type="button" class="farms-teaser-btn" id="mapShareWhatsappBtn"><span class="emoji">💬</span> WhatsApp</button>
+    <button type="button" class="farms-teaser-btn" id="mapShareTwitterBtn"><span class="emoji">&#10005;</span> X / Twitter</button>
+    <button type="button" class="farms-teaser-btn" id="mapShareFacebookBtn"><span class="emoji">📘</span> Facebook</button>
+    <button type="button" class="farms-teaser-btn" id="mapShareEmailBtn"><span class="emoji">&#9993;&#65039;</span> Email</button>
+    <button type="button" class="farms-teaser-btn" id="mapShareCopyBtn"><span class="emoji">🔗</span> Copy link</button>
+  </div>
+  <p class="weather-note" id="mapShareStatus"></p>
+</div>
+
+<div id="explainerPanel" class="map-explainer-panel" hidden>
+  <p class="weather-note">The map is colored edge-to-edge using real Voronoi regions — each colored area is the real area closest to one specific real sampled point, filled with that <strong>one point's own real reading</strong>, never a blend or average of more than one — the same method whether you're looking at the local area or the whole of Southern Africa, so there's no different-looking "zoomed out" mode to get used to. Real roads, borders and place names are always drawn on top of the color, never under it. Nothing is permanently labeled on the map itself — hover (or tap, on a touchscreen) any colored area to see its real reading. Temperature is that day's forecast <strong>high</strong>, not the live reading below. Base map: switch Street/Satellite with the control on the map (bottom-left). Stress layer: switch with the control on the map (top-right). Points are a sampled grid, not individual weather stations. Layer data: Open-Meteo. Humidity is that day's mean relative humidity. Drought risk is an approximate proxy from recent rainfall &amp; heat, not an official drought index. Fire risk is likewise an approximate proxy computed from recent rainfall, heat &amp; wind, not an official fire-danger rating. Fungal disease risk (Pro) is a similar approximate proxy combining humidity &amp; temperature, not an official fungal-pressure model. Bacterial disease risk (Pro) is a separate proxy of the same kind, combining that day's rainfall &amp; temperature instead, since bacterial spread depends more on rain-driven leaf wetness than ambient humidity does, and typically favors warmer temperatures than fungal disease. Neither is an official model &mdash; a real one needs leaf-wetness duration and pathogen-specific data this app's weather source doesn't provide. Insect/pest risk (in the Pest risk group of the layer picker) is a same-day computed proxy from temperature, humidity and rainfall for six specific, well-documented pests &mdash; not an official forecast or a multi-week population model, and deliberately limited to those six rather than one general "pest risk" number, since real pest pressure depends too much on the specific pest and crop for a single figure to be honest. Soil texture &amp; pH come from ISRIC SoilGrids, a real, widely-used global model built from actual soil samples plus satellite data — good for a general sense of an area, but it's a modeled estimate at roughly 250m resolution, not a measurement of your specific field, and real soil can vary a lot over short distances. It's also a long-term baseline, not a live reading — real field pH does drift somewhat with rainfall, fertilizer and liming over seasons, but this layer won't move day to day the way the weather layers do. Treat it as a starting point, not a substitute for an actual soil test.</p>
+</div>
+
+<div class="wrap">
+  <div class="section" id="weatherSection">
+    <div id="weatherSummaryPanel" class="weather-summary-panel" hidden>
+      <div id="weatherResult"></div>
+
+      <div class="btn-row" id="shareRow">
+        <button type="button" class="farms-teaser-btn" id="exportPdfBtn"><span class="emoji">📄</span> Export PDF</button>
+        <button type="button" class="farms-teaser-btn" id="shareNativeBtn" style="display:none;"><span class="emoji">📤</span> Share&hellip;</button>
+        <button type="button" class="farms-teaser-btn" id="shareWhatsappBtn"><span class="emoji">💬</span> WhatsApp</button>
+        <button type="button" class="farms-teaser-btn" id="shareTwitterBtn"><span class="emoji">&#10005;</span> X / Twitter</button>
+        <button type="button" class="farms-teaser-btn" id="shareFacebookBtn"><span class="emoji">📘</span> Facebook</button>
+        <button type="button" class="farms-teaser-btn" id="shareEmailBtn"><span class="emoji">&#9993;&#65039;</span> Email</button>
+        <button type="button" class="farms-teaser-btn" id="shareCopyBtn"><span class="emoji">🔗</span> Copy link</button>
+      </div>
+      <p class="weather-note" id="shareStatus"></p>
+    </div>
+  </div>
+
+  <div id="climateCompare" style="display:none;"></div>
+</div>
+
+<footer>
+  <div class="foot-links">
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="mailto:daggabarbie@gmail.com">Contact</a>
+  </div>
+  <span id="yr-line">&copy; <span id="yr"></span> Scout & Spray</span>
+</footer>
+
+<script>
+  const yrEl = document.getElementById('yr');
+  if(yrEl) yrEl.textContent = new Date().getFullYear();
+
+  // --- TEST-ONLY tier switcher (see js/tier.js) -- drives which layers get registered below. ---
+  const currentTier = ScoutSprayTier.get();
+  // Tester-code gate, added 2026-12-10 -- shared by this bar and My Farms's copy of the same bar.
+  // Free always switches with no code; Pro/Elite need a valid tester code first (see js/tier.js
+  // for why this is a beta-distribution filter, not real security).
+  function requireTesterUnlock(minTier){
+    if(ScoutSprayTier.atLeast(ScoutSprayTier.get(), minTier)) return true;
+    const code = window.prompt('Enter your tester code to switch to ' + (minTier === 'elite' ? 'Elite' : 'Pro') + ':');
+    if(code === null) return false;
+    if(ScoutSprayTier.redeem(code)) return true;
+    window.alert("That code isn't valid. Ask Eloise for a current tester code.");
+    return false;
+  }
+  document.querySelectorAll('#tierTestBar .tier-pill').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.tier === currentTier);
+    btn.addEventListener('click', ()=>{
+      if(btn.dataset.tier === 'free'){ ScoutSprayTier.set('free'); location.reload(); return; }
+      if(requireTesterUnlock(btn.dataset.tier)) location.reload();
+    });
+  });
+
+  // --- Hamburger overlay menu ---
+  const overlay = document.getElementById('menuOverlay');
+  document.getElementById('hamburgerBtn').addEventListener('click', ()=> overlay.classList.add('open'));
+  document.getElementById('menuCloseBtn').addEventListener('click', ()=> overlay.classList.remove('open'));
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('open'); });
+
+  // --- Collapsible search panel (top-right of the map) ---
+  const searchToggle = document.getElementById('mapSearchToggle');
+  const searchPanel = document.getElementById('mapSearchPanel');
+  searchToggle.addEventListener('click', ()=> searchPanel.classList.toggle('open'));
+
+  // --- Map fullscreen mode, 2026-11-09 overnight: same architecture as game.html's own
+  // fullscreen -- .map-wrap itself is the real Fullscreen API target (see CSS), so #menuOverlay
+  // now lives inside it (moved in the HTML, unchanged everywhere else it's used from) and a small
+  // new "Settings" shell does too -- an element outside the fullscreened element doesn't render
+  // at all while native fullscreen is active. Settings is deliberately just a shell + an Exit
+  // Fullscreen action for now -- what else belongs in it hasn't been decided yet.
+  const mapWrapEl = document.querySelector('.map-wrap');
+  const mapFullscreenToggle = document.getElementById('mapFullscreenToggle');
+  const mapMenuBtn = document.getElementById('mapMenuBtn');
+  const mapSettingsBtn = document.getElementById('mapSettingsBtn');
+  const mapSettingsModal = document.getElementById('mapSettingsModal');
+  const mapSettingsCloseBtn = document.getElementById('mapSettingsCloseBtn');
+  const mapExitFullscreenBtn = document.getElementById('mapExitFullscreenBtn');
+
+  let isMapFullscreen = false;
+  function setMapFullscreen(on){
+    isMapFullscreen = on;
+    mapWrapEl.classList.toggle('fullscreen-mode', on);
+    // Leaflet caches its container size -- tell it to recheck once the browser has actually
+    // finished resizing .map-wrap, same delayed-invalidateSize pattern map-engine.js already
+    // uses elsewhere after a container is shown/resized. Guarded with try/catch so that if the
+    // map engine itself never finished loading (e.g. a Leaflet CDN hiccup), the fullscreen UI
+    // (menu, settings, exit) still works instead of throwing.
+    try{ if(engine.hasMap()) setTimeout(() => engine.invalidateSize(), 60); }catch(e){}
+  }
+  function enterMapFullscreen(){
+    setMapFullscreen(true);
+    const req = mapWrapEl.requestFullscreen || mapWrapEl.webkitRequestFullscreen;
+    if(req) req.call(mapWrapEl).catch(() => {});
+  }
+  function exitMapFullscreen(){
+    setMapFullscreen(false);
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if((document.fullscreenElement || document.webkitFullscreenElement) && exit) exit.call(document).catch(() => {});
+  }
+  // Keeps our CSS state in sync when native fullscreen ends some way other than our own button
+  // (Escape key, browser chrome) -- same pattern as game.html.
+  function syncMapFullscreenFromBrowser(){
+    if(!document.fullscreenElement && !document.webkitFullscreenElement) setMapFullscreen(false);
+  }
+  document.addEventListener('fullscreenchange', syncMapFullscreenFromBrowser);
+  document.addEventListener('webkitfullscreenchange', syncMapFullscreenFromBrowser);
+  window.addEventListener('resize', () => { if(!isMapFullscreen) return; try{ if(engine.hasMap()) engine.invalidateSize(); }catch(e){} });
+
+  mapFullscreenToggle.addEventListener('click', enterMapFullscreen);
+  mapMenuBtn.addEventListener('click', () => overlay.classList.add('open'));
+  mapSettingsBtn.addEventListener('click', () => mapSettingsModal.classList.add('open'));
+  mapSettingsCloseBtn.addEventListener('click', () => mapSettingsModal.classList.remove('open'));
+  mapSettingsModal.addEventListener('click', (e) => { if(e.target === mapSettingsModal) mapSettingsModal.classList.remove('open'); });
+  mapExitFullscreenBtn.addEventListener('click', () => { mapSettingsModal.classList.remove('open'); exitMapFullscreen(); });
+
+  // --- Collapsible weather summary panel, 2026-10-22: the written summary, forecast cards and
+  // every share/export button now stay hidden until this one button is clicked, instead of always
+  // taking up page space below the map -- same decluttering idea as moving search onto the map
+  // itself. The engine still writes real results into #weatherResult/#shareRow regardless of
+  // whether the panel is open (same as #climateCompare elsewhere on this page), so nothing is
+  // missed if someone searches before ever opening it. ---
+  const weatherSummaryToggle = document.getElementById('weatherSummaryToggle');
+  const weatherSummaryPanel = document.getElementById('weatherSummaryPanel');
+  weatherSummaryToggle.addEventListener('click', ()=>{
+    const nowOpen = weatherSummaryPanel.hidden;
+    weatherSummaryPanel.hidden = !nowOpen;
+    weatherSummaryToggle.setAttribute('aria-expanded', String(nowOpen));
+  });
+
+  // --- "Share Map" panel, 2026-10-22: a second, separate share row at the same top-level tier
+  // as Weather Summary/My Farms -- deliberately NOT the same buttons as #shareRow above. Those
+  // share the written weather summary (text); these share a picture of today's map for the
+  // searched spot. Built via two small Netlify Functions (netlify/functions/share-map.mjs +
+  // map-card-image.mjs) since the live Leaflet map can't be screenshotted client-side -- its
+  // base-map tiles don't send the CORS headers a browser needs to read a <canvas> back out.
+  // Those functions only run once deployed (see claude/dynamic-social-share-images-playbook.md)
+  // -- not on a local python3 -m http.server preview -- so clicking these on localhost will open
+  // a working WhatsApp/Twitter/etc. share dialog with the right link, but that link itself won't
+  // resolve to a real page/picture until after a real Netlify deploy.
+  const shareMapToggle = document.getElementById('shareMapToggle');
+  const shareMapPanel = document.getElementById('shareMapPanel');
+  const mapShareStatus = document.getElementById('mapShareStatus');
+  shareMapToggle.addEventListener('click', ()=>{
+    const nowOpen = shareMapPanel.hidden;
+    shareMapPanel.hidden = !nowOpen;
+    shareMapToggle.setAttribute('aria-expanded', String(nowOpen));
+  });
+
+  // --- "What am I looking at?" -- was a <details> disclosure sitting right under the button row;
+  // moved into the row itself as a 4th button, same toggle-panel pattern as Share Map above.
+  const explainerToggle = document.getElementById('explainerToggle');
+  const explainerPanel = document.getElementById('explainerPanel');
+  explainerToggle.addEventListener('click', ()=>{
+    const nowOpen = explainerPanel.hidden;
+    explainerPanel.hidden = !nowOpen;
+    explainerToggle.setAttribute('aria-expanded', String(nowOpen));
+  });
+
+  let lastSearchLoc = null; // {name, admin1, latitude, longitude, ...} -- set once a search resolves
+
+  function currentLayerInfo(){
+    const select = document.querySelector('.stress-layer-select');
+    if(!select || !select.options.length) return { label: 'Stress map' };
+    const opt = select.options[select.selectedIndex];
+    return { label: opt ? opt.text : 'Stress map' };
+  }
+
+  function buildMapShareUrl(){
+    if(!lastSearchLoc) return null;
+    const params = new URLSearchParams({
+      lat: String(lastSearchLoc.latitude),
+      lon: String(lastSearchLoc.longitude),
+      place: lastSearchLoc.name || 'Your area',
+      admin1: lastSearchLoc.admin1 || '',
+      layerLabel: currentLayerInfo().label,
+      date: new Date().toISOString().slice(0,10)
+    });
+    return `${location.origin}/share-map?${params.toString()}`;
+  }
+
+  function requireMapShareUrl(){
+    const url = buildMapShareUrl();
+    if(!url){ mapShareStatus.textContent = 'Search a location above first, then share the map.'; }
+    else if(mapShareStatus.textContent === 'Search a location above first, then share the map.'){ mapShareStatus.textContent = ''; }
+    return url;
+  }
+
+  document.getElementById('mapShareWhatsappBtn').onclick = ()=>{
+    const url = requireMapShareUrl(); if(!url) return;
+    window.open(`https://wa.me/?text=${encodeURIComponent("See today's stress map: " + url)}`, '_blank');
+  };
+  document.getElementById('mapShareTwitterBtn').onclick = ()=>{
+    const url = requireMapShareUrl(); if(!url) return;
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent("See today's stress map:")}&url=${encodeURIComponent(url)}`, '_blank');
+  };
+  document.getElementById('mapShareFacebookBtn').onclick = ()=>{
+    const url = requireMapShareUrl(); if(!url) return;
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+  };
+  document.getElementById('mapShareEmailBtn').onclick = ()=>{
+    const url = requireMapShareUrl(); if(!url) return;
+    window.location.href = `mailto:?subject=${encodeURIComponent('Scout & Spray stress map')}&body=${encodeURIComponent("See today's stress map: " + url)}`;
+  };
+  document.getElementById('mapShareCopyBtn').onclick = async function(){
+    const url = requireMapShareUrl(); if(!url) return;
+    try{
+      await navigator.clipboard.writeText(url);
+      mapShareStatus.textContent = 'Link copied!';
+      setTimeout(()=>{ if(mapShareStatus.textContent==='Link copied!') mapShareStatus.textContent=''; }, 2500);
+    }catch(e){
+      mapShareStatus.textContent = url;
+    }
+  };
+
+  // --- Real stress map, shared with my-farms.html via map-engine.js. ---
+  // Tier-aware, deliberately: this is the home page, so a visitor only ever sees the layers their
+  // OWN tier already includes, fully unlocked -- no lock icons, no upgrade prompt to trip over,
+  // and nothing from a tier above their own even appears. (Previewing what a HIGHER tier gets is
+  // My Farms's job, not this page's -- see my-farms.html.) Elite doesn't add any extra MAP layers
+  // of its own today -- its one real addition (the "nearby farmers" regional panel) lives on My
+  // Farms, not here -- so an Elite tester sees the same unlocked map as a Pro tester.
+  const FREE_LAYERS = [['temp','Temperature'],['wind','Wind'],['rain','Rain'],['humidity','Humidity'],['drought','Drought risk'],['fire','Fire risk'],['hail','Hail risk'],['soilTexture','Soil texture'],['soilPh','Soil pH']];
+  const PREMIUM_LAYERS = [['organicCarbon','Organic carbon'],['nitrogen','Nitrogen'],['cec','CEC'],['bulkDensity','Bulk density'],['coarseFragments','Coarse fragments'],['soilPattern','Soil pattern'],['fungalRisk','Fungal disease risk'],['bacterialRisk','Bacterial disease risk']];
+  // 2026-10-22, fixing a real gap Eloise found: the 6 insect/pest layers have existed on My Farms
+  // since 2026-09-25/26, registered free/ungated there (never Pro-gated -- confirmed in that
+  // page's own code), but were never also registered here, so NO tier -- not even Elite -- could
+  // ever see them on the home map. Carried over exactly (same keys, same compute math, same
+  // colors) from my-farms.html, registered unconditionally here too since they're free for
+  // everyone, same as they already are on My Farms.
+  const PEST_LAYERS = [['pestFallArmyworm','Fall armyworm risk'],['pestRedSpiderMite','Red spider mite risk'],['pestAphid','Aphid risk'],['pestAfricanBollworm','African bollworm risk'],['pestDiamondbackMoth','Diamondback moth risk'],['pestFruitFly','Fruit fly risk']];
+
+  // shareFallbackText explicitly overridden here -- the engine's own default string still says
+  // "...Abiotic Stress Tracker:", which is the page retired alongside this build (Task #11).
+  const engine = createStressMapEngine('stressMap', {
+    shareFallbackText: 'Check crop stress conditions with Scout & Spray:'
+  });
+  engine.registerLayerGroup('Stress layers', FREE_LAYERS, {premium:false});
+  engine.registerLayerGroup('Pest risk', PEST_LAYERS, {premium:false});
+  if(ScoutSprayTier.atLeast(currentTier, 'pro')){
+    // premium:false here is deliberate, not a mistake -- this tier already owns these layers, so
+    // they're registered fully unlocked, exactly like the free ones, never behind a lock prompt.
+    engine.registerLayerGroup('Pro', PREMIUM_LAYERS, {premium:false});
+  }
+
+  // ---- Pest risk layer defs, carried over verbatim from my-farms.html (same keys/colors/compute
+  // math -- see that page for the full explanation of why these six, and why same-day proxies
+  // rather than a real multi-week pest-population forecast). ----
+  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+  function pestDaily(pt, dayIdx){
+    const d = pt.daily || {};
+    return {
+      rain: (d.precipitation_sum || [])[dayIdx],
+      tMax: (d.temperature_2m_max || [])[dayIdx],
+      humidity: (d.relative_humidity_2m_mean || [])[dayIdx]
+    };
+  }
+  function fallArmywormScore(humidity, tMax){
+    const h = typeof humidity === 'number' ? humidity : 50;
+    const humidityFactor = clamp01((h - 40) / 45);
+    const t = typeof tMax === 'number' ? tMax : 22;
+    const tempFactor = Math.max(0, 1 - Math.abs(t - 27) / 14);
+    return Math.min(1, tempFactor*0.6 + humidityFactor*0.4);
+  }
+  function redSpiderMiteScore(humidity, tMax){
+    const t = typeof tMax === 'number' ? tMax : 22;
+    const tempFactor = clamp01((t - 24) / 16);
+    const h = typeof humidity === 'number' ? humidity : 50;
+    const dryFactor = clamp01((55 - h) / 40);
+    return Math.min(1, tempFactor*0.55 + dryFactor*0.45);
+  }
+  function aphidScore(humidity, tMax, rain){
+    const t = typeof tMax === 'number' ? tMax : 22;
+    const tempFactor = Math.max(0, 1 - Math.abs(t - 21) / 15);
+    const h = typeof humidity === 'number' ? humidity : 50;
+    const humidityFactor = Math.max(0, 1 - Math.abs(h - 60) / 40);
+    const r = typeof rain === 'number' ? rain : 0;
+    const rainSuppression = clamp01(1 - r/18);
+    return Math.min(1, tempFactor*0.45 + humidityFactor*0.25 + rainSuppression*0.30);
+  }
+  function africanBollwormScore(humidity, tMax){
+    const t = typeof tMax === 'number' ? tMax : 22;
+    const tempFactor = clamp01((t - 20) / 16);
+    const h = typeof humidity === 'number' ? humidity : 50;
+    const humidityFactor = clamp01((h - 35) / 45);
+    return Math.min(1, tempFactor*0.55 + humidityFactor*0.45);
+  }
+  function diamondbackMothScore(tMax, rain){
+    const t = typeof tMax === 'number' ? tMax : 22;
+    const tempFactor = Math.max(0, 1 - Math.abs(t - 27) / 14);
+    const r = typeof rain === 'number' ? rain : 0;
+    const rainSuppression = clamp01(1 - r/15);
+    return Math.min(1, tempFactor*0.7 + rainSuppression*0.3);
+  }
+  function fruitFlyScore(humidity, tMax){
+    const t = typeof tMax === 'number' ? tMax : 22;
+    const tempFactor = Math.max(0, 1 - Math.abs(t - 26) / 15);
+    const h = typeof humidity === 'number' ? humidity : 50;
+    const humidityFactor = clamp01((h - 40) / 45);
+    return Math.min(1, tempFactor*0.55 + humidityFactor*0.45);
+  }
+  engine.registerLayerDefinition('pestFallArmyworm', {
+    rawStops: [[0.25,'#5B9E6B'],[0.5,'#E0A030'],[0.75,'#2a78d6'],[Infinity,'#1a4d8f']],
+    intensityFn: s => clamp01(s),
+    legend: { title:'Fall armyworm risk (humidity + temperature proxy)', items:[['#5B9E6B','low'],['#E0A030','moderate'],['#2a78d6','elevated'],['#1a4d8f','high']] },
+    label: 'Fall armyworm risk', premium: false,
+    compute: (pt, dayIdx) => {
+      const { tMax, humidity } = pestDaily(pt, dayIdx);
+      const s = Math.round(fallArmywormScore(humidity, tMax)*100)/100;
+      return { value: clamp01(s), raw:s, label: `${Math.round(s*100)}/100 fall armyworm risk` };
+    }
+  });
+  engine.registerLayerDefinition('pestRedSpiderMite', {
+    rawStops: [[0.25,'#5B9E6B'],[0.5,'#E0A030'],[0.75,'#eb6834'],[Infinity,'#a8431f']],
+    intensityFn: s => clamp01(s),
+    legend: { title:'Red spider mite risk (hot, dry conditions proxy)', items:[['#5B9E6B','low'],['#E0A030','moderate'],['#eb6834','elevated'],['#a8431f','high']] },
+    label: 'Red spider mite risk', premium: false,
+    compute: (pt, dayIdx) => {
+      const { tMax, humidity } = pestDaily(pt, dayIdx);
+      const s = Math.round(redSpiderMiteScore(humidity, tMax)*100)/100;
+      return { value: clamp01(s), raw:s, label: `${Math.round(s*100)}/100 red spider mite risk` };
+    }
+  });
+  engine.registerLayerDefinition('pestAphid', {
+    rawStops: [[0.25,'#5B9E6B'],[0.5,'#E0A030'],[0.75,'#1baf7a'],[Infinity,'#0f6b48']],
+    intensityFn: s => clamp01(s),
+    legend: { title:'Aphid risk (mild, moderate-humidity proxy)', items:[['#5B9E6B','low'],['#E0A030','moderate'],['#1baf7a','elevated'],['#0f6b48','high']] },
+    label: 'Aphid risk', premium: false,
+    compute: (pt, dayIdx) => {
+      const { tMax, humidity, rain } = pestDaily(pt, dayIdx);
+      const s = Math.round(aphidScore(humidity, tMax, rain)*100)/100;
+      return { value: clamp01(s), raw:s, label: `${Math.round(s*100)}/100 aphid risk` };
+    }
+  });
+  engine.registerLayerDefinition('pestAfricanBollworm', {
+    rawStops: [[0.25,'#5B9E6B'],[0.5,'#E0A030'],[0.75,'#eda100'],[Infinity,'#7a5200']],
+    intensityFn: s => clamp01(s),
+    legend: { title:'African bollworm risk (hot, humid proxy)', items:[['#5B9E6B','low'],['#E0A030','moderate'],['#eda100','elevated'],['#7a5200','high']] },
+    label: 'African bollworm risk', premium: false,
+    compute: (pt, dayIdx) => {
+      const { tMax, humidity } = pestDaily(pt, dayIdx);
+      const s = Math.round(africanBollwormScore(humidity, tMax)*100)/100;
+      return { value: clamp01(s), raw:s, label: `${Math.round(s*100)}/100 African bollworm risk` };
+    }
+  });
+  engine.registerLayerDefinition('pestDiamondbackMoth', {
+    rawStops: [[0.25,'#5B9E6B'],[0.5,'#E0A030'],[0.75,'#e87ba4'],[Infinity,'#a8355f']],
+    intensityFn: s => clamp01(s),
+    legend: { title:'Diamondback moth risk (temperature-driven proxy)', items:[['#5B9E6B','low'],['#E0A030','moderate'],['#e87ba4','elevated'],['#a8355f','high']] },
+    label: 'Diamondback moth risk', premium: false,
+    compute: (pt, dayIdx) => {
+      const { tMax, rain } = pestDaily(pt, dayIdx);
+      const s = Math.round(diamondbackMothScore(tMax, rain)*100)/100;
+      return { value: clamp01(s), raw:s, label: `${Math.round(s*100)}/100 diamondback moth risk` };
+    }
+  });
+  engine.registerLayerDefinition('pestFruitFly', {
+    rawStops: [[0.25,'#5B9E6B'],[0.5,'#E0A030'],[0.75,'#8b5cf6'],[Infinity,'#5b3a96']],
+    intensityFn: s => clamp01(s),
+    legend: { title:'Fruit fly risk (warm, humid conditions proxy)', items:[['#5B9E6B','low'],['#E0A030','moderate'],['#8b5cf6','elevated'],['#5b3a96','high']] },
+    label: 'Fruit fly risk', premium: false,
+    compute: (pt, dayIdx) => {
+      const { tMax, humidity } = pestDaily(pt, dayIdx);
+      const s = Math.round(fruitFlyScore(humidity, tMax)*100)/100;
+      return { value: clamp01(s), raw:s, label: `${Math.round(s*100)}/100 fruit fly risk` };
+    }
+  });
+
+  // 2026-11-14: a dropdown, not 2 buttons -- "view just one country" turned this into 7 options
+  // (Local area + the whole region + South Africa/Lesotho/Eswatini + Namibia/Botswana/Zimbabwe/
+  // Mozambique each on their own). Options are built from the engine's own getViewScopes() rather
+  // than hand-typed here a second time, so this page's dropdown can never drift out of sync with
+  // the in-map one's own id/label list.
+  const scopeSelect = document.getElementById('scopeSelect');
+  const scopeNote = document.getElementById('scopeNote');
+  const localOption = document.createElement('option');
+  localOption.value = 'local';
+  localOption.textContent = 'Local area';
+  localOption.disabled = true; // enabled once a search actually resolves, same as the old button's `disabled` attribute
+  scopeSelect.appendChild(localOption);
+  Object.entries(engine.getViewScopes()).forEach(([id, scope])=>{
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.textContent = scope.label;
+    scopeSelect.appendChild(opt);
+  });
+  scopeSelect.value = 'southern-africa';
+
+  function syncScopeButtons(){
+    scopeSelect.value = engine.getViewScope();
+  }
+
+  // The engine's own national-grid-load status/error message is written into its built-in
+  // ViewScopeControl (top-left on the map), which this page hides via CSS since the scope-row
+  // above the map already covers that control's normal job. But that control is also the
+  // engine's ONLY surface for "the national data fetch failed" -- hidden, that failure became
+  // completely silent (map stays up, un-shaded, with zero explanation). Rather than duplicating
+  // the engine's own error text, this just reads it back from that already-rendered (if hidden)
+  // element afterward and mirrors it into the page's own visible scopeNote -- same read-the-
+  // real-outcome-back pattern used elsewhere on this page, never a second copy of the message.
+  function syncScopeStatus(){
+    const statusEl = document.querySelector('.view-scope-control .view-status');
+    if(statusEl && statusEl.textContent){
+      scopeNote.textContent = statusEl.textContent;
+    }
+  }
+
+  scopeSelect.addEventListener('change', ()=>{
+    if(!engine.hasMap()) return;
+    const scope = scopeSelect.value;
+    if(scope === 'local'){
+      engine.switchToLocalView();
+      syncScopeButtons();
+    } else {
+      Promise.resolve(engine.switchToNationalView(scope)).then(()=>{ syncScopeButtons(); syncScopeStatus(); });
+    }
+  });
+
+  engine.on('searchResolved', (payload)=>{
+    localOption.disabled = false;
+    scopeNote.textContent = '';
+    syncScopeButtons();
+    if(payload && payload.loc) lastSearchLoc = payload.loc;
+  });
+
+  // --- Open directly on a real, already-populated map -- Southern Africa with real national data
+  // the instant the page loads, then upgrade to the visitor's own area automatically if they
+  // allow location access. ---
+  engine.ensureMap(-28.45, 24.6);
+  scopeNote.textContent = 'Finding your location…';
+  Promise.resolve(engine.switchToNationalView()).then(()=>{ syncScopeButtons(); syncScopeStatus(); });
+
+  if('geolocation' in navigator){
+    navigator.geolocation.getCurrentPosition(
+      (pos)=>{
+        engine.search({
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+          name: 'Your location',
+          admin1: '',
+          country: ''
+        });
+      },
+      ()=>{ scopeNote.textContent = ''; },
+      { timeout: 8000, maximumAge: 300000 }
+    );
+  } else {
+    scopeNote.textContent = '';
+  }
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

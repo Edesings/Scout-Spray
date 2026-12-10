@@ -1,0 +1,127 @@
+/* ============================================================================
+   map-engine.css — Scout & Spray shared stress-map engine, visual chrome only.
+
+   Extracted verbatim (byte-for-byte, no rewriting) from tracker.html's <style>
+   block, 2026-10-19, as part of the tracker.html / my-farms.html engine
+   extraction. Contains ONLY the rules the map-engine.js factory's own
+   JS-rendered markup depends on (the #stressMap container, its on-map Leaflet
+   controls, the legend, the weather search/typeahead/forecast UI, and the
+   long-term-climate-comparison note) — i.e. exactly the selectors used by
+   code that stayed inside map-engine.js.
+
+   Deliberately NOT here (left duplicated per-page, unchanged, as instructed):
+   - page chrome: :root tokens, body/h1-h3/a/.wrap, header, .masthead-* , .sitenav,
+     .intro, .section/.sample-flag/.elite-gate*, fonts
+   - self-check + log dashboard chrome (.filter-chip*, .q*, .btn*, .result-box*,
+     .log-*) — self-check/log stayed OUT of map-engine.js per this step's scope
+   - .bar-row/.bar-label/.bar-track/.bar-fill/.bar-pct — only ever used by the
+     log-trend chart and the regional-sample panel, NEITHER of which is in
+     map-engine.js (see the JS file's header comment for why)
+   - .farms-teaser, footer — page-specific / unrelated to the map engine
+
+   A host page must still provide its own :root custom properties (--cream,
+   --gold, --forest, --ink, --ink-soft, --line, --navy, --rust, --shadow) —
+   every color below is a var(--...) reference, exactly as in the original,
+   never a literal hardcoded color, so this file stays theme-agnostic and
+   simply inherits whichever page it's loaded into.
+   ============================================================================ */
+
+/* ---- Stress map container ---- */
+#stressMap{height:460px;border-radius:6px;overflow:hidden;border:1.5px solid var(--line);margin:4px 0 12px;background:#eee;}
+.legend-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle;flex:none;}
+.day-pill-note{font-size:10.5px;color:var(--ink-soft);}
+
+/* ---- On-map Leaflet controls, themed to match the site instead of default grey Leaflet chrome ---- */
+.leaflet-stress-control, .leaflet-legend-control{
+  background:var(--cream);border:1.5px solid var(--gold);border-radius:6px;
+  padding:9px 11px;box-shadow:var(--shadow);font-family:'Public Sans',sans-serif;
+}
+.leaflet-stress-control .map-ctrl-title, .leaflet-legend-control .map-ctrl-title{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;
+}
+.map-ctrl-btn{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:transparent;border:none;
+  color:var(--ink);font-size:12.5px;font-weight:600;padding:6px 7px;border-radius:4px;cursor:pointer;
+  font-family:'Public Sans',sans-serif;margin-bottom:2px;white-space:nowrap;}
+.map-ctrl-btn:last-child{margin-bottom:0;}
+.map-ctrl-btn:hover{background:rgba(26,53,36,0.08);}
+.map-ctrl-btn.active{background:var(--forest);color:var(--cream);}
+.leaflet-legend-control{font-size:11.5px;color:var(--ink-soft);min-width:150px;max-width:200px;}
+.leaflet-legend-control .map-ctrl-title + strong{white-space:normal;line-height:1.3;}
+.leaflet-legend-control .legend-row{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.leaflet-legend-control.legend-scroll{max-height:230px;overflow-y:auto;}
+
+/* ---- Stress-layer <select> control (StressLayerControl) ---- */
+.stress-layer-select{
+  width:100%;min-width:172px;font-family:'Public Sans',sans-serif;font-size:12.5px;font-weight:600;
+  color:var(--ink);background:var(--cream);border:1.3px solid var(--line);border-radius:4px;
+  padding:6px 7px;cursor:pointer;}
+.stress-layer-select:hover, .stress-layer-select:focus{border-color:var(--gold);outline:none;}
+.stress-layer-select optgroup{font-weight:700;color:var(--ink-soft);font-style:normal;}
+.stress-layer-select option{color:var(--ink);font-weight:600;}
+.premium-prompt{font-size:11px;line-height:1.4;color:var(--ink-soft);margin-top:6px;
+  max-width:170px;background:rgba(201,151,74,0.15);border:1px solid var(--gold);
+  border-radius:5px;padding:6px 7px;}
+.premium-prompt a{color:var(--navy);font-weight:700;}
+
+/* ---- Leaflet's own built-in controls (zoom, base-layer switcher), themed ---- */
+.leaflet-control-layers{background:var(--cream) !important;border:1.5px solid var(--gold) !important;
+  border-radius:6px !important;box-shadow:var(--shadow) !important;}
+.leaflet-control-layers-expanded{font-family:'Public Sans',sans-serif;color:var(--ink);padding:8px 10px !important;}
+.leaflet-control-layers label{font-size:12.5px;font-weight:600;margin-bottom:3px;}
+.leaflet-bar a{background:var(--cream) !important;color:var(--forest) !important;border-color:var(--line) !important;}
+
+/* ---- Hover tooltips: the colored cell's value, and the searched place's name ---- */
+.leaflet-tooltip.stress-value-label{
+  background:transparent;border:none;box-shadow:none;padding:0;
+  color:#14210F;font-weight:800;font-size:10.5px;font-family:'Public Sans',sans-serif;
+  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 1px 2px #fff;
+}
+.leaflet-tooltip.stress-value-label::before{display:none;}
+.leaflet-tooltip.place-name-label{
+  background:var(--forest);color:var(--cream);font-weight:700;font-size:13px;
+  font-family:'Public Sans',sans-serif;padding:4px 10px;border-radius:5px;
+  border:1.5px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.leaflet-tooltip.place-name-label::before{border-top-color:var(--forest);}
+/* Note: tracker.html's own rule for this class has no `cursor:pointer` (that was a my-farms.html-only
+   addition tied to its clickable farm pins — see map-engine.js's deviation list). This file copies
+   tracker.html's rule unchanged; a host page that needs the pointer cursor for its own overlay pins
+   adds that one declaration itself rather than this shared rule gaining a farm-specific affordance. */
+.place-pin-icon{font-size:20px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
+
+/* ---- Weather search box + live typeahead dropdown (checkWeather/schedulePlaceSuggestions etc.) ---- */
+.weather-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.weather-search-wrap{position:relative;flex:1;min-width:220px;}
+.weather-search-wrap input{width:100%;padding:11px 14px;border-radius:4px;border:1.5px solid var(--line);font-family:inherit;font-size:15px;background:#fff;color:var(--ink);}
+.weather-search-wrap input:focus{outline:2.5px solid var(--gold);outline-offset:2px;}
+.geo-suggest-list{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1.5px solid var(--line);border-radius:4px;box-shadow:0 6px 18px rgba(26,53,36,0.18);max-height:280px;overflow-y:auto;z-index:40;}
+.geo-suggest-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;font-size:13.5px;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line);}
+.geo-suggest-item:last-child{border-bottom:none;}
+.geo-suggest-item:hover,.geo-suggest-item.active{background:var(--beige);}
+.geo-suggest-item strong{color:var(--forest);}
+.geo-suggest-flag{font-size:11px;color:var(--ink-soft);white-space:nowrap;}
+.geo-suggest-empty{padding:10px 12px;font-size:13px;color:var(--ink-soft);}
+
+/* ---- Weather result card + ambiguous-location picker (proceedWithLocation/renderLocationPicker) ---- */
+.weather-result{margin-top:14px;font-size:14px;}
+.weather-result .wcard{background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:14px 16px;}
+.weather-result .wcard strong{color:var(--forest);}
+.weather-flag{margin-top:8px;padding:8px 10px;background:var(--beige);border-radius:4px;font-size:13px;}
+.geo-pick-note{font-size:13.5px;margin-bottom:10px;}
+.geo-pick-list{display:flex;flex-direction:column;gap:6px;}
+.geo-pick-btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:9px 12px;font-family:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;}
+.geo-pick-btn:hover{border-color:var(--gold);background:var(--beige);}
+.geo-pick-btn strong{color:var(--forest);}
+.geo-pick-flag{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
+.weather-note{font-size:12px;color:var(--ink-soft);margin-top:10px;}
+
+/* ---- Forecast cards (proceedWithLocation's "Next 3 days" block) ---- */
+.forecast-heading{font-size:13.5px;font-weight:600;color:var(--forest);margin:16px 0 8px;}
+.forecast-row{display:flex;gap:10px;flex-wrap:wrap;}
+.forecast-day{flex:1;min-width:130px;background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;font-size:13px;}
+.forecast-day .fd-date{font-weight:700;color:var(--forest);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;}
+.forecast-day .fd-cond{color:var(--ink-soft);margin-bottom:4px;}
+.forecast-day .fd-rain{font-weight:600;}
+
+/* ---- Long-term climate comparison note (checkClimateNormals) ---- */
+.climate-note{font-size:12px;color:var(--ink-soft);margin-top:6px;}

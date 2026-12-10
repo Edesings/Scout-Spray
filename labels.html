@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Pesticide Labels — Scout & Spray</title>
+<meta name="description" content="A plain-language guide to reading pesticide and insecticide product labels — signal words, mode-of-action codes, active ingredients, and what each part actually means.">
+<meta name="keywords" content="how to read a pesticide label, EPA signal words, IRAC group numbers, FRAC codes, pesticide label parts, active ingredient percentage, re-entry interval, pre-harvest interval">
+<link rel="canonical" href="https://daggabarbie-prog.github.io/Scout-Spray/labels.html">
+<meta property="og:title" content="Reading Pesticide Labels — Scout & Spray">
+<meta property="og:description" content="A plain-language guide to reading pesticide and insecticide product labels.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daggabarbie-prog.github.io/Scout-Spray/labels.html">
+<meta property="og:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-labels.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-labels.jpg">
+<meta name="twitter:title" content="Reading Pesticide Labels — Scout & Spray">
+<meta name="twitter:description" content="Signal words, mode-of-action codes, and what every part of a pesticide label actually means.">
+<link rel="icon" type="image/png" href="images/brand/favicon-64.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1A3524">
+<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --beige:#D9BC90; --cream:#FBF3E6; --forest:#1A3524; --forest-mid:#2C5738;
+    --navy:#123258; --gold:#C79A3E; --gold-light:#F0DBA0; --rust:#8B4A2B;
+    --ink:#242A20; --ink-soft:#5B6353; --line:#C9A876;
+    --shadow: 0 4px 16px rgba(30,59,42,0.10);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--beige);color:var(--ink);font-family:'Public Sans',sans-serif;line-height:1.6;}
+  h1,h2,h3,.brand{font-family:'Fraunces',serif;font-weight:600;color:var(--forest);}
+  a{color:var(--navy);}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+
+  header.site{background:var(--forest);border-bottom:3px solid var(--gold);position:relative;}
+  header.masthead-photo{background-size:cover;background-position:center;position:relative;}
+  header.masthead-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,35,25,.55) 0%, rgba(20,35,25,.78) 65%, rgba(20,35,25,.92) 100%);}
+  header.masthead-labels{background-image:url('images/banners/masthead-labels.jpg');}
+  .masthead-inner{max-width:880px;margin:0 auto;padding:56px 20px 40px;display:flex;align-items:center;gap:18px;position:relative;z-index:1;}
+  .emblem{flex:none;width:84px;height:84px;border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,.35);}
+  .wordmark .brand{color:var(--cream);font-size:30px;margin:0;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.35);}
+  .tagline{color:var(--gold-light);margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-family:'Public Sans',sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.4);}
+  .sitenav{position:relative;z-index:1;background:var(--forest-mid);}
+  .sitenav-inner{max-width:880px;margin:0 auto;padding:0 20px;display:flex;gap:2px;flex-wrap:wrap;}
+  .sitenav a{color:#DCE8DE;text-decoration:none;font-size:13.5px;font-weight:600;padding:12px 16px;display:inline-block;border-bottom:3px solid transparent;letter-spacing:.01em;}
+  .sitenav a:hover{background:rgba(255,255,255,.06);}
+  .sitenav a.active{color:#fff;border-bottom-color:var(--gold);}
+
+  .intro{margin:28px 0 20px;}
+  .intro h1{font-size:27px;margin:0 0 8px;}
+  .intro p{color:var(--ink-soft);font-size:15px;max-width:640px;}
+
+  .card{background:var(--cream);border-top:4px solid var(--gold);border-radius:6px;box-shadow:var(--shadow);padding:28px;margin-bottom:26px;}
+  .card h2{font-size:21px;margin-top:0;}
+  .card h3{font-size:16px;color:var(--forest);margin:20px 0 6px;}
+  .card p{font-size:14.5px;color:var(--ink);margin:0 0 4px;}
+
+  /* Signal word chips */
+  .signal-row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;}
+  .signal-chip{flex:1;min-width:170px;border-radius:6px;padding:14px 16px;border:2px solid;}
+  .signal-chip .sig-word{display:block;font-family:'Fraunces',serif;font-weight:700;font-size:17px;letter-spacing:.03em;}
+  .signal-chip .sig-desc{display:block;font-size:12px;margin-top:4px;font-family:'Public Sans',sans-serif;}
+  .signal-chip.caution{background:#FBF3DE;border-color:var(--gold);color:#6B5312;}
+  .signal-chip.warning{background:#F5EAE3;border-color:var(--rust);color:#6B3A20;}
+  .signal-chip.danger{background:#F5E1DD;border-color:#8A2E1E;color:#5E1F14;}
+
+  /* Annotated label diagram */
+  .diagram-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:10px;}
+  .mock-label{border:2px solid var(--ink);border-radius:6px;background:#fff;padding:18px;font-family:'Public Sans',sans-serif;position:relative;}
+  .mock-label .row{border-bottom:1px solid var(--line);padding:9px 0;position:relative;}
+  .mock-label .row:last-child{border-bottom:none;}
+  .mock-num{position:absolute;left:-14px;top:6px;background:var(--forest);color:#fff;font-size:11px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .mock-label{margin-left:14px;}
+  .mock-group{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:.03em;}
+  .mock-name{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--ink);margin:4px 0 2px;}
+  .mock-use{font-size:12px;color:var(--ink-soft);}
+  .mock-ai{font-size:12px;color:var(--ink);}
+  .mock-ai .pct{float:right;font-weight:600;}
+  .mock-signal{text-align:center;padding:10px 0;}
+  .mock-signal .kw{font-size:11px;color:var(--ink-soft);}
+  .mock-signal .word{font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--rust);}
+  .mock-fa{font-size:11.5px;color:var(--ink-soft);}
+  .mock-precaution{font-size:11.5px;color:var(--ink-soft);}
+  .mock-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);flex-wrap:wrap;gap:6px;}
+
+  .diagram-legend{font-size:13.5px;}
+  .legend-item{display:flex;gap:10px;margin-bottom:14px;}
+  .legend-item .num{flex:none;background:var(--forest);color:#fff;font-size:12px;font-weight:700;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .legend-item .txt strong{color:var(--forest);display:block;font-size:14.5px;margin-bottom:2px;}
+  .legend-item .txt span{color:var(--ink-soft);}
+
+  .always-follow{border:2px solid var(--gold);border-radius:6px;padding:16px 18px;background:#FBF3DE;font-size:14px;color:#6B5312;margin-top:10px;}
+
+  footer{border-top:3px solid var(--gold);margin-top:34px;padding:22px 0 40px;font-size:13.5px;color:var(--ink-soft);}
+  footer .foot-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;}
+  footer .foot-links a{color:var(--navy);text-decoration:underline;}
+
+  @media (max-width:760px){
+    .diagram-wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .masthead-inner{padding:36px 20px 26px;gap:12px;}
+    .emblem{width:58px;height:58px;}
+    .wordmark .brand{font-size:22px;}
+    .card{padding:20px;}
+  }
+</style>
+</head>
+<body>
+<header class="site masthead-photo masthead-labels">
+  <div class="masthead-inner">
+    <a href="index.html" style="display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;">
+      <img class="emblem" src="images/brand/logo-120.png" alt="Scout & Spray emblem">
+      <div class="wordmark">
+        <h1 class="brand">Scout & Spray</h1>
+        <p class="tagline">Smarter Scouting. Targeted Solutions. Healthier Crops.</p>
+      </div>
+    </a>
+  </div>
+  <nav class="sitenav">
+    <div class="sitenav-inner">
+      <a href="my-farms.html#plannerSection">Planner</a>
+      <a href="library.html">Pest &amp; Disease Library</a>
+      <a href="labels.html" class="active">Reading Labels</a>
+      <a href="my-farms.html">My Farms</a>
+      <a href="game.html">Maize Dash</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Reading a Pesticide Label</h1>
+    <p>This tool uses shorthand — signal words, IRAC/FRAC codes, REI, PHI — that all trace back to the actual label on the product bottle in your shed. Here's what each part means, so the real thing makes sense too.</p>
+  </div>
+
+  <div class="card">
+    <h2>Signal words</h2>
+    <p>U.S. pesticide labels are legally required to carry one of three signal words, based on how toxic the <em>concentrated</em> product is — not necessarily how it behaves once diluted and sprayed.</p>
+    <div class="signal-row">
+      <div class="signal-chip caution"><span class="sig-word">CAUTION</span><span class="sig-desc">Lowest toxicity category</span></div>
+      <div class="signal-chip warning"><span class="sig-word">WARNING</span><span class="sig-desc">Moderate toxicity</span></div>
+      <div class="signal-chip danger"><span class="sig-word">DANGER</span><span class="sig-desc">Highest toxicity — may include "POISON" with a skull symbol</span></div>
+    </div>
+    <p>Most home-garden organic products (soaps, oils, Bt) carry CAUTION. Several synthetics in this tool's database carry WARNING. Always follow the signal word and full instructions on your actual product's label — this tool's re-entry and harvest-hold numbers are typical values, not a substitute for label directions.</p>
+  </div>
+
+  <div class="card">
+    <h2>A real example label, annotated</h2>
+    <p>This is a mockup label (not a real product) built to walk through every required part, numbered 1–9.</p>
+    <img src="images/labels/label-diagram.jpg" alt="Annotated example pesticide label showing product classification, name, active ingredients, signal word, first aid, precautionary statements, EPA registration number, net contents, and hazard pictograms" style="width:100%;border-radius:6px;border:1.5px solid var(--line);margin:10px 0 12px;">
+    <div class="always-follow" style="border-color:var(--rust);background:#F5EAE3;color:#6B3A20;">
+      <strong>One correction to item 9 on this diagram:</strong> the red diamond "hazard pictogram" shown here is part of the GHS system used internationally and on industrial chemical labels — but <a href="https://www.epa.gov/pesticide-labels/pesticide-labels-and-ghs-comparison-and-samples" target="_blank" rel="noopener">the EPA hasn't adopted GHS for U.S. pesticide labels</a>, so in most cases you won't see this exact symbol on a real product bottle. The only pictograms EPA actually uses are a skull-and-crossbones for the most severe toxicity products and a flame symbol for flammability. Everything else on this diagram — items 1 through 8 — matches real EPA label requirements accurately.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Anatomy of a label</h2>
+    <p>Here's the same structure as a simplified, interactive-style breakdown.</p>
+    <div class="diagram-wrap">
+      <div class="mock-label">
+        <div class="row"><span class="mock-num">1</span><span class="mock-group">GROUP 3A</span> <span style="font-size:11px;color:var(--ink-soft);">INSECTICIDE</span></div>
+        <div class="row"><span class="mock-num">2</span><div class="mock-name">FieldGuard™ 240 EC</div><div class="mock-use">For control of listed insects on corn, cotton, and vegetables.</div></div>
+        <div class="row"><span class="mock-num">3</span><div class="mock-ai">ACTIVE INGREDIENT: lambda-cyhalothrin <span class="pct">11.4%</span></div><div class="mock-ai">OTHER INGREDIENTS <span class="pct">88.6%</span></div></div>
+        <div class="row mock-signal"><span class="mock-num">4</span><div class="kw">KEEP OUT OF REACH OF CHILDREN</div><div class="word">WARNING</div></div>
+        <div class="row"><span class="mock-num">5</span><div class="mock-fa"><strong>FIRST AID</strong> — If on skin: remove contaminated clothing, rinse with water 15–20 minutes. If inhaled: move to fresh air, call poison control.</div></div>
+        <div class="row"><span class="mock-num">6</span><div class="mock-precaution"><strong>PRECAUTIONARY STATEMENTS</strong> — Harmful if swallowed or absorbed through skin. Avoid contact with eyes, skin, or clothing.</div></div>
+        <div class="row"><span class="mock-num">7</span><div class="mock-foot"><span>EPA Reg. No. 00000-00</span><span>EPA Est. No. 00000-XX-000</span></div></div>
+        <div class="row"><span class="mock-num">8</span><div class="mock-foot"><span>NET CONTENTS: 1 GALLON (3.78 L)</span></div></div>
+      </div>
+      <div class="diagram-legend">
+        <div class="legend-item"><span class="num">1</span><span class="txt"><strong>Mode-of-action group</strong><span>The IRAC or FRAC code — how the product works, not its brand. Two products with the same number shouldn't be treated as a rotation.</span></span></div>
+        <div class="legend-item"><span class="num">2</span><span class="txt"><strong>Product name &amp; use</strong><span>What it's called and what it's registered to control.</span></span></div>
+        <div class="legend-item"><span class="num">3</span><span class="txt"><strong>Active ingredient</strong><span>The actual pest-killing compound and its percentage — everything else is inert carrier/solvent.</span></span></div>
+        <div class="legend-item"><span class="num">4</span><span class="txt"><strong>Signal word</strong><span>CAUTION, WARNING, or DANGER — see above.</span></span></div>
+        <div class="legend-item"><span class="num">5</span><span class="txt"><strong>First aid</strong><span>Immediate steps for accidental exposure.</span></span></div>
+        <div class="legend-item"><span class="num">6</span><span class="txt"><strong>Precautionary statements</strong><span>Hazards and safe handling/storage/disposal.</span></span></div>
+        <div class="legend-item"><span class="num">7</span><span class="txt"><strong>EPA Reg. &amp; Establishment numbers</strong><span>Reg. No. identifies the registered product; Est. No. identifies the manufacturing facility — two different things that happen to sit near each other.</span></span></div>
+        <div class="legend-item"><span class="num">8</span><span class="txt"><strong>Net contents</strong><span>Total amount in the container.</span></span></div>
+      </div>
+    </div>
+    <div class="always-follow"><strong>Always read and follow the actual label.</strong> The label is a legal document — it's the final word over anything in this tool or any general guide, including this one.</div>
+  </div>
+
+  <div class="card">
+    <h2>Mode-of-action codes (IRAC / FRAC)</h2>
+    <p>Codes like "IRAC 3A" or "FRAC M1," shown next to every treatment in the Planner, come from the Insecticide Resistance Action Committee and Fungicide Resistance Action Committee — industry groups that classify products by <em>how</em> they kill the pest or pathogen, not by brand or active ingredient name.</p>
+    <p>Two products with completely different names can share the same code. Lambda-cyhalothrin, bifenthrin, and permethrin, for instance, are all IRAC Group 3A — sodium channel modulators — despite sounding unrelated. Rotating between them doesn't help resistance management at all, since a pest resistant to one is very often already resistant to the others in the same group. That's exactly what the Planner's rotation warning checks for automatically.</p>
+  </div>
+
+  <div class="card">
+    <h2>Re-entry interval (REI) &amp; pre-harvest interval (PHI)</h2>
+    <p><strong>REI</strong> is the minimum time to stay out of the treated area without protective equipment after spraying — relevant for kids, pets, or anyone about to go weed nearby.</p>
+    <p><strong>PHI</strong> is the minimum time between the last spray and harvest, so any residue has had time to break down to a safe level.</p>
+    <p>Both are printed on the product label in hours or days, and both are baked into every schedule the Planner builds — but always double-check against your actual product's label, since values vary by formulation and rate.</p>
+  </div>
+
+  <div class="card">
+    <h2>Common questions</h2>
+    <p><strong>Do I actually need to read the whole label, or just the signal word?</strong><br>
+    The signal word tells you how dangerous the product is to handle, but it doesn't tell you the re-entry interval, the pre-harvest interval, which crops it's approved for, or how to mix it. Two products with the same signal word can have very different REI/PHI numbers and application rates, so the signal word is a starting point, not a substitute for the rest of the label.</p>
+    <p><strong>Two products have different names but the same mode-of-action code — does it matter which one I buy?</strong><br>
+    Not for effectiveness, but it matters for resistance management. Since the code (like IRAC 3A) describes how the product kills the pest rather than its brand, alternating between two same-coded products doesn't rotate anything meaningfully — a pest that's building resistance to one is usually already building resistance to the other. Check the code, not just the name, when picking a second product to rotate with.</p>
+    <p><strong>The label says "not for use on food crops" — does that apply to my vegetable garden?</strong><br>
+    Yes. That wording means the product hasn't been tested or approved for residue safety on anything you'll eat, regardless of how it's grown. It's not about scale (garden vs. farm) — it's about whether the product's approved use includes edible crops at all. If a label doesn't list your crop, or explicitly excludes food crops, don't use it there even in small amounts.</p>
+    <p><strong>What if my product's REI or PHI isn't on the label at all?</strong><br>
+    Some low-risk products (many organic options, for instance) have a 0-hour REI or 0-day PHI because they break down quickly or pose minimal risk — that's usually stated explicitly rather than left blank. If a number is genuinely missing where you'd expect one, treat it as unknown rather than zero, and check the manufacturer's site or the product's Safety Data Sheet (SDS) before spraying near harvest.</p>
+  </div>
+
+  <footer>
+    <div class="foot-links">
+      <a href="my-farms.html#plannerSection">Back to Planner</a>
+      <a href="library.html">Pest &amp; Disease Library</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="mailto:daggabarbie@gmail.com">Contact</a>
+    </div>
+    <span>&copy; <span id="yr"></span> Scout & Spray</span>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
