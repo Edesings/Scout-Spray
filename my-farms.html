@@ -6,16 +6,16 @@
 <title>My Farms — Scout & Spray</title>
 <meta name="description" content="Save every farm you manage and jump straight back to local and national stress conditions for each one — part of Scout & Spray Pro.">
 <meta name="keywords" content="my farms, farm management, multiple farms, farm dashboard, crop stress by farm, saved farm locations, agricultural record keeping, farm profile">
-<link rel="canonical" href="https://daggabarbie-prog.github.io/Scout-Spray/my-farms.html">
+<link rel="canonical" href="https://edesings.github.io/Scout-Spray/my-farms.html">
 <meta property="og:title" content="My Farms — Scout & Spray">
 <meta property="og:description" content="Save every farm you manage and jump straight back to local and national stress conditions for each one — part of Scout & Spray Pro.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://daggabarbie-prog.github.io/Scout-Spray/my-farms.html">
-<meta property="og:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-planner.jpg">
+<meta property="og:url" content="https://edesings.github.io/Scout-Spray/my-farms.html">
+<meta property="og:image" content="https://edesings.github.io/Scout-Spray/images/social/og-planner.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-planner.jpg">
+<meta name="twitter:image" content="https://edesings.github.io/Scout-Spray/images/social/og-planner.jpg">
 <meta name="twitter:title" content="My Farms — Scout & Spray">
 <meta name="twitter:description" content="Save every farm you manage and jump straight back to stress conditions for each one.">
 <link rel="icon" type="image/png" href="images/brand/favicon-64.png">
@@ -90,6 +90,34 @@
   .section{background:var(--cream);border-top:4px solid var(--gold);border-radius:6px;box-shadow:var(--shadow);padding:24px 26px;margin-bottom:22px;}
   .section h2{font-size:19px;margin:0 0 6px;}
   .section > p.lede{color:var(--ink-soft);font-size:14px;margin:0 0 18px;}
+
+  /* FAQ/explainer accordions + the collapsed Planner, added 2026-12-10 -- per Eloise, My Farms
+     had gotten too long to scroll through to reach the actual farm tools. These were previously
+     always-visible <p>/<div> blocks; now each one is a native <details>, so the question text
+     (or a one-line summary) is all that shows by default and the longer answer only appears once
+     tapped -- no JS needed, and nothing about the underlying content changed. */
+  .faq-item{border-bottom:1px solid var(--line);padding:10px 0;}
+  .faq-item:last-child{border-bottom:none;}
+  .faq-item summary{cursor:pointer;font-weight:700;color:var(--forest);font-size:15px;list-style:none;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::before{content:"+";display:inline-block;width:16px;color:var(--gold);font-weight:700;}
+  .faq-item[open] summary::before{content:"−";}
+  .faq-item p{color:var(--ink-soft);font-size:14.5px;margin:8px 0 0 16px;}
+  .section-more{margin-top:4px;}
+  .section-more summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:13.5px;list-style:none;}
+  .section-more summary::-webkit-details-marker{display:none;}
+  .section-more summary::before{content:"▸  ";color:var(--gold);}
+  .section-more[open] summary::before{content:"▾  ";}
+  .section-more p{margin-top:12px;}
+  .planner-section{border-top:4px solid var(--gold);background:var(--cream);border-radius:6px;box-shadow:var(--shadow);padding:0 26px;margin-bottom:22px;}
+  .planner-section .intro{padding-top:4px;}
+  .planner-summary{cursor:pointer;list-style:none;font-size:16px;color:var(--ink);padding:20px 0;}
+  .planner-summary::-webkit-details-marker{display:none;}
+  .planner-summary::before{content:"▸  ";color:var(--gold);font-weight:700;}
+  .planner-section[open] .planner-summary::before{content:"▾  ";}
+  .planner-section[open] .planner-summary{border-bottom:1.5px solid var(--line);margin-bottom:22px;}
+  .planner-section > *:not(.planner-summary){padding-bottom:0;}
+  .planner-section .section:last-of-type{margin-bottom:26px;}
   .sample-flag{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:2px;text-transform:uppercase;letter-spacing:.05em;border:1.3px solid var(--rust);color:var(--rust);background:#F5EAE3;margin-left:8px;vertical-align:middle;}
   /* Elite tier (above Pro) — the "nearby farmers" panel below stays visible as an honest, dimmed
      sample-data preview, gated behind a separate, higher tier than the rest of the Pro features on
@@ -328,7 +356,7 @@
   "name": "My Farms — Scout & Spray",
   "applicationCategory": "Agricultural tool",
   "description": "Save every farm you manage and jump straight back to local and national stress conditions for each one — part of Scout & Spray Pro.",
-  "url": "https://daggabarbie-prog.github.io/Scout-Spray/my-farms.html"
+  "url": "https://edesings.github.io/Scout-Spray/my-farms.html"
 }
 </script>
 </head>
@@ -384,6 +412,33 @@
     <h1>My Farms</h1>
     <p>See all the information on your own farm, or all your farms if you work more than one, in one place. Save each one by its nearest town, a dropped pin, coordinates, or your current location, then jump straight back to it any time — with the same local and Southern Africa-wide stress map as the home page, including the detailed soil layers.</p>
     <p class="note">Everything below is fully working, not a mockup — this is what Pro members will see. The "nearby farmers" panel further down still uses sample data, clearly marked, since real regional data needs real farmers using the platform first.</p>
+  </div>
+
+  <div class="section" id="myFarmsSection">
+    <h2>Your Farms</h2>
+    <p class="lede">Save each farm by its nearest town, a dropped pin, coordinates, or your current location, then jump straight back to it any time -- with the same local and Southern Africa-wide stress map as the home page, including the detailed soil layers.</p>
+    <div class="my-farms-panel">
+      <div class="my-farms-header">
+        <span class="my-farms-hint">Click a farm's icon below to pick one that fits it (crops, livestock, and more).</span>
+      </div>
+      <div class="my-farms-add">
+        <input type="text" id="farmNameInput" placeholder="Add a farm by its nearest town or area name" autocomplete="off">
+        <button type="button" class="btn ghost" id="addFarmBtn">Add farm</button>
+      </div>
+      <div class="my-farms-add-alt">
+        <button type="button" class="btn ghost small" id="useMyLocationBtn">📍 Use my location</button>
+        <button type="button" class="btn ghost small" id="dropPinBtn">🎯 Drop a pin on the map</button>
+        <button type="button" class="btn ghost small" id="enterCoordsBtn">🔢 Enter coordinates</button>
+      </div>
+      <div class="coords-entry-row" id="coordsEntryRow" hidden>
+        <input type="text" id="coordsLatInput" placeholder="Latitude, e.g. -28.982" inputmode="decimal">
+        <input type="text" id="coordsLonInput" placeholder="Longitude, e.g. 27.999" inputmode="decimal">
+        <button type="button" class="btn ghost small" id="useCoordsBtn">Add farm here</button>
+      </div>
+      <p id="farmAddStatus" class="farm-add-status"></p>
+      <div id="farmAddPicker" class="geo-pick-list" style="margin-bottom:8px;"></div>
+      <div id="farmList" class="farm-list"></div>
+    </div>
   </div>
 
   <div class="section" id="logSection">
@@ -447,29 +502,6 @@
       <button type="button" class="btn secondary" id="weatherBtn">Show map &amp; conditions</button>
     </div>
 
-    <div class="my-farms-panel">
-      <div class="my-farms-header">
-        <strong>My farms</strong>
-        <span class="my-farms-hint">Save the places you farm so you can jump straight back to any of them — handy if you farm in more than one place. Click a farm's icon below to pick one that fits it (crops, livestock, and more).</span>
-      </div>
-      <div class="my-farms-add">
-        <input type="text" id="farmNameInput" placeholder="Add a farm by its nearest town or area name" autocomplete="off">
-        <button type="button" class="btn ghost" id="addFarmBtn">Add farm</button>
-      </div>
-      <div class="my-farms-add-alt">
-        <button type="button" class="btn ghost small" id="useMyLocationBtn">📍 Use my location</button>
-        <button type="button" class="btn ghost small" id="dropPinBtn">🎯 Drop a pin on the map</button>
-        <button type="button" class="btn ghost small" id="enterCoordsBtn">🔢 Enter coordinates</button>
-      </div>
-      <div class="coords-entry-row" id="coordsEntryRow" hidden>
-        <input type="text" id="coordsLatInput" placeholder="Latitude, e.g. -28.982" inputmode="decimal">
-        <input type="text" id="coordsLonInput" placeholder="Longitude, e.g. 27.999" inputmode="decimal">
-        <button type="button" class="btn ghost small" id="useCoordsBtn">Add farm here</button>
-      </div>
-      <p id="farmAddStatus" class="farm-add-status"></p>
-      <div id="farmAddPicker" class="geo-pick-list" style="margin-bottom:8px;"></div>
-      <div id="farmList" class="farm-list"></div>
-    </div>
 
     <div id="mapControls" style="display:none;">
       <div class="filter-chip-row" id="dayScrubber"></div>
@@ -540,49 +572,80 @@
   <div class="section">
     <h2>Why checking for environmental stress matters</h2>
     <p class="lede">A spray schedule only helps if the problem is actually a pest or disease. A lot of what looks like one isn't.</p>
-    <p>Heat stress, cold snaps, drought, and waterlogging can all produce symptoms that look a lot like pest or disease damage — curling leaves, yellowing, wilting, stunted growth — without a single insect or pathogen involved. Spraying a plant that's simply too hot, too dry, or sitting in waterlogged soil doesn't fix the underlying problem, and it wastes product and re-entry time you didn't need to spend. That's what the self-check and stress map above are for: a quick way to rule environmental stress in or out before you reach for a treatment, backed by real recent and forecast weather for the place you searched, not a generic seasonal average.</p>
-    <p>It's also useful the other way around. If the weather's been unremarkable and your plants are still struggling, that's a real signal to go check the Pest &amp; Disease Library instead of assuming it'll pass on its own.</p>
+    <details class="section-more">
+      <summary>Read more</summary>
+      <p>Heat stress, cold snaps, drought, and waterlogging can all produce symptoms that look a lot like pest or disease damage — curling leaves, yellowing, wilting, stunted growth — without a single insect or pathogen involved. Spraying a plant that's simply too hot, too dry, or sitting in waterlogged soil doesn't fix the underlying problem, and it wastes product and re-entry time you didn't need to spend. That's what the self-check and stress map above are for: a quick way to rule environmental stress in or out before you reach for a treatment, backed by real recent and forecast weather for the place you searched, not a generic seasonal average.</p>
+      <p>It's also useful the other way around. If the weather's been unremarkable and your plants are still struggling, that's a real signal to go check the Pest &amp; Disease Library instead of assuming it'll pass on its own.</p>
+    </details>
   </div>
 
   <div class="section">
     <h2>Common questions about the stress check</h2>
-    <p><strong>How is this different from the Pest &amp; Disease Library or the Spray Planner further down this page?</strong><br>
-    The Library and Planner assume you've already spotted a pest or disease and help you identify or treat it. This section is a step before that — it helps you check whether what you're seeing might just be weather, so you don't treat a plant for something it doesn't have.</p>
-    <p><strong>Is the weather map a forecast for my exact field, or a general area?</strong><br>
-    It's real sampled weather data for the surrounding area, shown as a continuous map rather than a single point reading, so you can see how conditions vary around the location you searched. Like any weather source, it gets less precise the further you are from where it was measured — treat it as a strong local indicator, not a reading from your exact row of plants.</p>
-    <p><strong>What if my crop looks stressed but the map shows normal conditions nearby?</strong><br>
-    That's a good reason to look elsewhere — microclimates (a low spot that floods, a wall that reflects heat, uneven irrigation) can create real stress that a regional weather map won't catch, and it's also a reason to check for a pest or disease instead. The self-check questions above are meant to help narrow that down.</p>
-    <p><strong>Does logging my own observations actually do anything?</strong><br>
-    Yes — each entry builds your own running record on this device, so the trends further down the page (how your logged stress types cluster over the season, and how this month compares to the long-term average) get more useful the more you use it. It's also what will eventually feed the anonymized, aggregated "nearby farmers" comparison once that feature has real data behind it.</p>
+    <details class="faq-item">
+      <summary>How is this different from the Pest &amp; Disease Library or the Spray Planner further down this page?</summary>
+      <p>The Library and Planner assume you've already spotted a pest or disease and help you identify or treat it. This section is a step before that — it helps you check whether what you're seeing might just be weather, so you don't treat a plant for something it doesn't have.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is the weather map a forecast for my exact field, or a general area?</summary>
+      <p>It's real sampled weather data for the surrounding area, shown as a continuous map rather than a single point reading, so you can see how conditions vary around the location you searched. Like any weather source, it gets less precise the further you are from where it was measured — treat it as a strong local indicator, not a reading from your exact row of plants.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What if my crop looks stressed but the map shows normal conditions nearby?</summary>
+      <p>That's a good reason to look elsewhere — microclimates (a low spot that floods, a wall that reflects heat, uneven irrigation) can create real stress that a regional weather map won't catch, and it's also a reason to check for a pest or disease instead. The self-check questions above are meant to help narrow that down.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does logging my own observations actually do anything?</summary>
+      <p>Yes — each entry builds your own running record on this device, so the trends further down the page (how your logged stress types cluster over the season, and how this month compares to the long-term average) get more useful the more you use it. It's also what will eventually feed the anonymized, aggregated "nearby farmers" comparison once that feature has real data behind it.</p>
+    </details>
   </div>
 
   <div class="section">
     <h2>Why keep every farm in one place</h2>
     <p class="lede">Conditions worth checking rarely stop at one field, and remembering to check each one separately is where it falls apart.</p>
-    <p>Anyone managing more than one plot — a home orchard and a vegetable patch, or several fields across a region — ends up needing the same weather, soil, and pest-pressure check repeated for each one, and it's easy to let the ones you're not standing in front of slip. My Farms exists so each place you manage is saved once, by name, and pulling up its current stress conditions, pest risk, and trends is a click instead of a re-search. The underlying weather, soil, and pest-risk data is exactly the same real, live information used elsewhere on the site — this page just remembers where to point it.</p>
-    <p>Pest Watch on this page works the same way for insect pressure: instead of checking one pest at a time, it compares your chosen pests side by side for the same place, so a shift toward one particular risk is easy to spot rather than buried across separate lookups.</p>
+    <details class="section-more">
+      <summary>Read more</summary>
+      <p>Anyone managing more than one plot — a home orchard and a vegetable patch, or several fields across a region — ends up needing the same weather, soil, and pest-pressure check repeated for each one, and it's easy to let the ones you're not standing in front of slip. My Farms exists so each place you manage is saved once, by name, and pulling up its current stress conditions, pest risk, and trends is a click instead of a re-search. The underlying weather, soil, and pest-risk data is exactly the same real, live information used elsewhere on the site — this page just remembers where to point it.</p>
+      <p>Pest Watch on this page works the same way for insect pressure: instead of checking one pest at a time, it compares your chosen pests side by side for the same place, so a shift toward one particular risk is easy to spot rather than buried across separate lookups.</p>
+    </details>
   </div>
 
   <div class="section">
     <h2>Common questions about My Farms</h2>
-    <p><strong>How is a "farm" here different from just searching a location above?</strong><br>
-    A plain search is a one-off lookup. Saving a farm here keeps that place under a name you choose, so you can jump straight back to its current conditions later without re-typing or re-finding it — useful the moment you're managing more than one place.</p>
-    <p><strong>What does Pest Watch actually predict?</strong><br>
-    It's a same-day risk proxy computed from real local weather and soil conditions for the pests you're watching, not an official forecast or a guarantee of an outbreak. Each pest's risk is calculated from the specific temperature, humidity, or rainfall pattern that's documented to favor it — the map and chart show how that risk compares across the pests you've picked, for the place and day you're looking at.</p>
-    <p><strong>Why can I only pick up to five pests at once?</strong><br>
-    The pie chart compares relative risk between the pests you've picked, and beyond five slices it stops being readable at a glance. Picking the ones most relevant to your crops and region gives a clearer comparison than tracking everything at once.</p>
-    <p><strong>Is any of my farm data sent anywhere?</strong><br>
-    Your saved farms and self-check log stay on your own device, in your browser. The one thing that does leave your device is the place name or coordinates you search, which is sent to the weather, soil, and geocoding services that supply the conditions shown — see the Privacy Policy for exactly which ones.</p>
-    <p><strong>How do the layer warnings work?</strong><br>
-    Just below the map is a "Get warned" panel listing every condition you can watch: Fire risk, Drought risk, all 6 pest risks, Heavy rainfall, Cold/frost, and Heatwave. Turn any of them on and, where there’s a real risk band or a sensible threshold to pick (moderate/elevated/high for the risk layers, 12mm+ or 25mm+ for rain), choose the level you want to be warned at — cold and heat trigger automatically at 5°C and below or 32°C and above. From then on, every condition you’ve turned on is checked against the place you’ve searched and every farm you’ve saved, and a banner appears at the top of the page whenever one of them currently meets it. Turning one on for the first time will ask your browser for permission to show notifications, so you can get a real alert even when this tab isn’t the one you’re looking at — the browser’s own notification, not an app or a text message, and only for as long as this tab or browser stays open. Nothing is sent anywhere to make this work; it’s all checked right here using the same real weather data the map already shows.</p>
+    <details class="faq-item">
+      <summary>How is a "farm" here different from just searching a location above?</summary>
+      <p>A plain search is a one-off lookup. Saving a farm here keeps that place under a name you choose, so you can jump straight back to its current conditions later without re-typing or re-finding it — useful the moment you're managing more than one place.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What does Pest Watch actually predict?</summary>
+      <p>It's a same-day risk proxy computed from real local weather and soil conditions for the pests you're watching, not an official forecast or a guarantee of an outbreak. Each pest's risk is calculated from the specific temperature, humidity, or rainfall pattern that's documented to favor it — the map and chart show how that risk compares across the pests you've picked, for the place and day you're looking at.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why can I only pick up to five pests at once?</summary>
+      <p>The pie chart compares relative risk between the pests you've picked, and beyond five slices it stops being readable at a glance. Picking the ones most relevant to your crops and region gives a clearer comparison than tracking everything at once.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is any of my farm data sent anywhere?</summary>
+      <p>Your saved farms and self-check log stay on your own device, in your browser. The one thing that does leave your device is the place name or coordinates you search, which is sent to the weather, soil, and geocoding services that supply the conditions shown — see the Privacy Policy for exactly which ones.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do the layer warnings work?</summary>
+      <p>Just below the map is a "Get warned" panel listing every condition you can watch: Fire risk, Drought risk, all 6 pest risks, Heavy rainfall, Cold/frost, and Heatwave. Turn any of them on and, where there’s a real risk band or a sensible threshold to pick (moderate/elevated/high for the risk layers, 12mm+ or 25mm+ for rain), choose the level you want to be warned at — cold and heat trigger automatically at 5°C and below or 32°C and above. From then on, every condition you’ve turned on is checked against the place you’ve searched and every farm you’ve saved, and a banner appears at the top of the page whenever one of them currently meets it. Turning one on for the first time will ask your browser for permission to show notifications, so you can get a real alert even when this tab isn’t the one you’re looking at — the browser’s own notification, not an app or a text message, and only for as long as this tab or browser stays open. Nothing is sent anywhere to make this work; it’s all checked right here using the same real weather data the map already shows.</p>
+    </details>
   </div>
 
   <!-- ============================================================================
        SPRAY PLANNER -- moved here from the old standalone planner.html (2026-10-25).
        Free/ungated, same as it was on its own page. See the CSS comment above
        (search "Spray Planner, moved here") for why the styling works the way it does.
+       Wrapped in <details>, collapsed by default, 2026-12-10 -- per Eloise, this full second
+       copy of the Planner was dominating the bottom of an already-long My Farms page. Collapsing
+       it (rather than deleting it) keeps every bit of its working code and its #plannerSection
+       deep-link (from the home hub, library.html, labels.html) intact -- clicking any of those
+       links still lands here and auto-opens this box, since every evergreen browser auto-expands
+       a <details> you link straight into.
        ============================================================================ -->
-  <div class="planner-section" id="plannerSection">
+  <details class="planner-section" id="plannerSection">
+    <summary class="planner-summary">&#129514; <strong>Spray Planner</strong> &mdash; pick a pest or disease, your crop, and get a rotation-checked treatment schedule. Tap to open (also on its own page).</summary>
     <div class="intro" style="margin-top:34px;">
       <h1>Spray Planner</h1>
       <p>Pick a pest or disease, your crop, and get a rotation-checked treatment schedule — the same tool that used to live on its own page, now free right here.</p>
@@ -712,28 +775,28 @@
 
     <div class="section">
       <h2>Common questions about the Planner</h2>
-      <div class="faq-item">
-        <div class="q" style="font-weight:700;color:var(--forest);margin-bottom:3px;font-size:15px;">Does this tool identify what pest or disease I actually have?</div>
-        <div class="a" style="color:var(--ink-soft);font-size:14.5px;">No — it assumes you've already spotted the problem, and helps from there. Each entry in Step 1 includes a plain-language symptom description to help you double-check your pick, but if you're not sure, your local extension office or a gardening forum is the better first stop for identification.</div>
-      </div>
-      <div class="faq-item">
-        <div class="q" style="font-weight:700;color:var(--forest);margin-bottom:3px;font-size:15px;">Why does it recommend organic treatments first?</div>
-        <div class="a" style="color:var(--ink-soft);font-size:14.5px;">Organic and low-toxicity options are listed first because they're what most home gardeners reach for, and several work well as a first line of defense. Synthetic options are still included and clearly labeled — the choice of what to use is always yours.</div>
-      </div>
-      <div class="faq-item">
-        <div class="q" style="font-weight:700;color:var(--forest);margin-bottom:3px;font-size:15px;">What does "re-entry interval" mean, and why does it matter for a home garden?</div>
-        <div class="a" style="color:var(--ink-soft);font-size:14.5px;">It's the minimum time to wait before working in the treated area without protective gear — relevant if you've got kids, pets, or you're the one who'll be out there weeding an hour after spraying. The schedule shows it for every round so you're not guessing.</div>
-      </div>
-      <div class="faq-item">
-        <div class="q" style="font-weight:700;color:var(--forest);margin-bottom:3px;font-size:15px;">Does my data get saved anywhere?</div>
-        <div class="a" style="color:var(--ink-soft);font-size:14.5px;">No. Everything runs in your browser — nothing you enter is sent to a server or stored anywhere. Closing the tab clears it, which is also why the calendar export exists: so you have a copy that outlives the browser tab.</div>
-      </div>
-      <div class="faq-item">
-        <div class="q" style="font-weight:700;color:var(--forest);margin-bottom:3px;font-size:15px;">Can I use this for houseplants or lawn pests?</div>
-        <div class="a" style="color:var(--ink-soft);font-size:14.5px;">Not yet — the current pest and treatment list covers vegetable-garden, rose-type, and field-crop pests and diseases. Houseplant and lawn-specific pests are on the list for a future update.</div>
-      </div>
+      <details class="faq-item">
+        <summary>Does this tool identify what pest or disease I actually have?</summary>
+        <p>No — it assumes you've already spotted the problem, and helps from there. Each entry in Step 1 includes a plain-language symptom description to help you double-check your pick, but if you're not sure, your local extension office or a gardening forum is the better first stop for identification.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does it recommend organic treatments first?</summary>
+        <p>Organic and low-toxicity options are listed first because they're what most home gardeners reach for, and several work well as a first line of defense. Synthetic options are still included and clearly labeled — the choice of what to use is always yours.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What does "re-entry interval" mean, and why does it matter for a home garden?</summary>
+        <p>It's the minimum time to wait before working in the treated area without protective gear — relevant if you've got kids, pets, or you're the one who'll be out there weeding an hour after spraying. The schedule shows it for every round so you're not guessing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does my data get saved anywhere?</summary>
+        <p>No. Everything runs in your browser — nothing you enter is sent to a server or stored anywhere. Closing the tab clears it, which is also why the calendar export exists: so you have a copy that outlives the browser tab.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I use this for houseplants or lawn pests?</summary>
+        <p>Not yet — the current pest and treatment list covers vegetable-garden, rose-type, and field-crop pests and diseases. Houseplant and lawn-specific pests are on the list for a future update.</p>
+      </details>
     </div>
-  </div>
+  </details>
   <!-- ======================== /SPRAY PLANNER ======================== -->
 
   <footer>

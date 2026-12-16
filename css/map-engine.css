@@ -63,6 +63,21 @@
   border-radius:5px;padding:6px 7px;}
 .premium-prompt a{color:var(--navy);font-weight:700;}
 
+/* ---- Narrow-screen (phone) fix, added 2026-12-10 -- on my-farms.html, the View dropdown
+   (topleft) and Stress Layer dropdown (topright) sit level with each other by design on a wide
+   map, but each needs ~190px of real room for its own box; a phone-width map doesn't have two
+   lots of that side by side, so the later one in the DOM (Stress Layer) renders on top of and
+   visually covers the other control instead of the two coexisting. Eloise flagged this from a
+   live phone screenshot. Both controls just shrink below this breakpoint so they fit side by
+   side without overlapping -- their desktop size/position is untouched above it. ---- */
+@media (max-width: 680px){
+  .leaflet-stress-control{padding:6px 7px;}
+  .leaflet-stress-control .map-ctrl-title{font-size:8.5px;margin-bottom:4px;}
+  .stress-layer-select{min-width:0;width:116px;font-size:10.5px;padding:4px 5px;}
+  .view-status, .layer-status{max-width:108px !important;}
+  .premium-prompt{max-width:128px;font-size:10px;}
+}
+
 /* ---- Leaflet's own built-in controls (zoom, base-layer switcher), themed ---- */
 .leaflet-control-layers{background:var(--cream) !important;border:1.5px solid var(--gold) !important;
   border-radius:6px !important;box-shadow:var(--shadow) !important;}

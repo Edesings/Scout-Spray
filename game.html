@@ -6,16 +6,16 @@
 <title>Maize Dash — Scout & Spray</title>
 <meta name="description" content="A quick farm-themed arcade game: guide a tractor around the field, harvest maize, hitch up wagons as you grow, and dodge the farm animals. A short break, built into Scout & Spray.">
 <meta name="keywords" content="maize dash, tractor game, farm game, snake game, farming arcade game, scout and spray game, maize harvest game">
-<link rel="canonical" href="https://daggabarbie-prog.github.io/Scout-Spray/game.html">
+<link rel="canonical" href="https://edesings.github.io/Scout-Spray/game.html">
 <meta property="og:title" content="Maize Dash — Scout & Spray">
 <meta property="og:description" content="Guide the tractor, harvest maize, hitch up wagons as you grow, and dodge the obstacles. A quick farm-themed break inside Scout & Spray.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://daggabarbie-prog.github.io/Scout-Spray/game.html">
-<meta property="og:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-homepage-logo.jpg">
+<meta property="og:url" content="https://edesings.github.io/Scout-Spray/game.html">
+<meta property="og:image" content="https://edesings.github.io/Scout-Spray/images/social/og-homepage-logo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://daggabarbie-prog.github.io/Scout-Spray/images/social/og-homepage-logo.jpg">
+<meta name="twitter:image" content="https://edesings.github.io/Scout-Spray/images/social/og-homepage-logo.jpg">
 <meta name="twitter:title" content="Maize Dash — Scout & Spray">
 <meta name="twitter:description" content="Guide the tractor, harvest maize, and dodge the obstacles — a quick farm-themed break.">
 <link rel="icon" type="image/png" href="images/brand/favicon-64.png">
@@ -100,6 +100,33 @@
   .game-card.fullscreen-mode .fullscreen-btn{display:none !important;}
   .fullscreen-btn{background:var(--cream);border:1.5px solid var(--line);border-radius:20px;cursor:pointer;padding:6px 14px;font-family:'Public Sans',sans-serif;font-weight:600;font-size:13px;color:var(--forest);}
   .fullscreen-btn:hover{border-color:var(--gold);}
+
+  /* Rotate-device hint, added 2026-12-16 -- the field itself is a fixed 20x14 (wide) grid, so in
+     fullscreen it always keeps that wide shape (see resizeCanvasDisplay() in the JS below) -- on
+     a tall phone held upright that means the playable field shrinks down to a small landscape
+     strip with a lot of empty space above and below it, which read as "distorted"/broken when
+     Eloise tested it on her phone. Rather than rebuild the whole field for portrait (a much
+     bigger change touching spawn logic), this shows a simple "turn your phone sideways" message
+     over the field instead of a cramped, oddly-spaced game -- the standard pattern other
+     wide-field mobile games use. It only shows in true fullscreen mode, and only while the
+     screen is both portrait AND narrow enough that the field would end up this cramped (a wide
+     tablet in portrait still has plenty of width, so it's left alone). Pure CSS -- no JS needed,
+     and nothing about the game's own sizing logic changed. */
+  .rotate-hint{display:none;}
+  @media (orientation: portrait) and (max-aspect-ratio: 3/4) {
+    .game-card.fullscreen-mode .rotate-hint{
+      display:flex;position:absolute;inset:0;z-index:220;flex-direction:column;align-items:center;
+      justify-content:center;gap:14px;text-align:center;padding:40px 30px;background:var(--forest-mid);
+      color:#fff;font-family:'Public Sans',sans-serif;
+    }
+    .game-card.fullscreen-mode .rotate-hint .rotate-icon{font-size:52px;animation:rotateHintSpin 1.8s ease-in-out infinite;}
+    .game-card.fullscreen-mode .rotate-hint p{margin:0;font-size:16px;max-width:280px;line-height:1.5;}
+    .game-card.fullscreen-mode .rotate-hint .btn{margin-top:6px;}
+    /* The field itself (and its HUD) stay in the DOM but hidden while the hint is up, so nothing
+       needs to pause/resume -- the game simply isn't visible until the phone is turned. */
+    .game-card.fullscreen-mode .game-stage > *:not(.rotate-hint){visibility:hidden;}
+  }
+  @keyframes rotateHintSpin{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-90deg);}}
 
   /* Current-tractor chip in the HUD — opens the Settings modal, where the
      full picker (and now the rest of the game's settings) lives instead of
@@ -224,6 +251,11 @@
 
     <div class="game-stage" id="gameStage">
       <canvas id="gameCanvas" width="520" height="364" aria-label="Maize Dash play field — use arrow keys or WASD, or swipe on touch screens, to steer"></canvas>
+
+      <div class="rotate-hint">
+        <div class="rotate-icon" aria-hidden="true">&#128241;</div>
+        <p>Maize Dash plays best sideways &mdash; turn your phone to landscape to fill the screen.</p>
+      </div>
 
       <div class="game-overlay" id="gameOverlayReady">
         <h2>🚜 Maize Dash</h2>
