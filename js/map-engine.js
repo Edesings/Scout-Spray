@@ -2937,11 +2937,31 @@ function createStressMapEngine(containerId, opts){
         const points = buildGrid(loc.latitude, loc.longitude);
         const latList = points.map(p=>p.lat).join(',');
         const lonList = points.map(p=>p.lon).join(',');
-        const gridRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latList}&longitude=${lonList}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,windspeed_10m_max,weathercode,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`);
-        const gridJson = await gridRes.json();
-        const gridArr = Array.isArray(gridJson) ? gridJson : [gridJson];
+        // Error-checked the same way fetchGridBatch (the national-grid equivalent) already is --
+        // added 2026-12-16 after Eloise reported the local map showing no shading at all, with no
+        // explanation. Root cause: this fetch had NO error handling of its own. When Open-Meteo
+        // rejects the request (its hourly free-tier rate limit is the common real-world case, but
+        // any service error does this), the response body is an error object, not an array --
+        // `Array.isArray(gridJson)` is then false, so `gridArr` became `[errorObject]`, and every
+        // point's `.daily` fell through to `{}` via the `|| {}` guard below. computePointValue
+        // correctly treats an empty `daily` as "no data" and excludes the point, so the Voronoi
+        // tessellation silently got zero valid points and drew nothing -- a blank map with no clue
+        // why, while the national grid's own identical failure mode already surfaces a clear,
+        // retry-able message (see ensureNationalGridLoaded's catch). This now does the same here.
+        let gridJson, gridFetchError = null;
+        try{
+          const gridRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latList}&longitude=${lonList}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,windspeed_10m_max,weathercode,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`);
+          gridJson = await gridRes.json();
+          if(!gridRes.ok || gridJson.error){
+            throw new Error(gridJson.reason || `weather service returned status ${gridRes.status}`);
+          }
+        }catch(e){ gridFetchError = e; }
+        const gridArr = gridFetchError ? [] : (Array.isArray(gridJson) ? gridJson : [gridJson]);
         gridData = points.map((p,i)=>({ lat:p.lat, lon:p.lon, daily: (gridArr[i] && gridArr[i].daily) || {} }));
         gridTimes = (gridArr[0] && gridArr[0].daily && gridArr[0].daily.time) || [];
+        setScopeStatus(gridFetchError
+          ? 'Couldn’t load local stress-map data (' + (gridFetchError.message || 'unknown error') + ') — search again to retry.'
+          : '');
         document.getElementById('mapControls').style.display = '';
         lastSearchedLatLon = [loc.latitude, loc.longitude];
         ensureMap(loc.latitude, loc.longitude);

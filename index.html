@@ -814,8 +814,14 @@
 
   engine.on('searchResolved', (payload)=>{
     localOption.disabled = false;
-    scopeNote.textContent = '';
     syncScopeButtons();
+    // Was an unconditional `scopeNote.textContent = ''` -- which silently wiped out a real
+    // "couldn't load local stress-map data" message the engine had just set (see map-engine.js's
+    // proceedWithLocation, fixed 2026-12-16) the instant a search resolved, even when that search's
+    // OWN weather-grid fetch was what failed. Reading the real status back, the same pattern
+    // syncScopeStatus already uses elsewhere on this page, means a local-search failure is now
+    // visible here too instead of being erased right after it's set.
+    syncScopeStatus();
     if(payload && payload.loc) lastSearchLoc = payload.loc;
   });
 
