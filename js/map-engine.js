@@ -106,6 +106,23 @@
        throwing or otherwise reporting that back to the caller.
    ============================================================================ */
 
+// Weather-API cache proxy (added 2026-12-16). Every Open-Meteo call this module makes is routed
+// through a small Cloudflare Worker (see /weather-proxy/worker.js in this repo for its source)
+// that caches responses at Cloudflare's edge for a while. Why: Open-Meteo's free tier counts a
+// WEIGHTED cost per request (locations x variables x days), not a flat "1 request = 1 call" --
+// a handful of page reloads could burn the whole hourly quota on their own, long before "many
+// real visitors" is even in play. Routing through this shared cache means many visitors asking
+// for the same grid/place within a short window share ONE real upstream call instead of each
+// spending their own -- this is what actually fixes the "no shading" bug at any real scale,
+// rather than just explaining it better (see proceedWithLocation's own fix, same date). If the
+// proxy itself is ever unreachable, om() below falls back to calling Open-Meteo directly, same
+// as before this change, so a proxy outage degrades to the old (rate-limited) behavior rather
+// than breaking the map outright.
+const WEATHER_PROXY_BASE = 'https://scout-spray-weather.eramuseloise.workers.dev/proxy?url=';
+function om(openMeteoUrl){
+  return WEATHER_PROXY_BASE + encodeURIComponent(openMeteoUrl);
+}
+
 function createStressMapEngine(containerId, opts){
   opts = opts || {};
   const premiumPromptHtml = opts.premiumPromptHtml || '<a href="my-farms.html">See what\'s in Pro &rarr;</a>';
@@ -1258,7 +1275,7 @@ function createStressMapEngine(containerId, opts){
     // own, unlike the soil fetches below which already use fetchWithTimeout -- confirmed as a real
     // gap after a farmer report of national view hanging on "Loading national data..." forever with
     // no error, traced to this exact call never rejecting on a stalled connection.
-    const res = await fetchWithTimeout(`https://api.open-meteo.com/v1/forecast?latitude=${latList}&longitude=${lonList}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,windspeed_10m_max,weathercode,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`, 25000, 'weather service');
+    const res = await fetchWithTimeout(om(`https://api.open-meteo.com/v1/forecast?latitude=${latList}&longitude=${lonList}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,windspeed_10m_max,weathercode,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`), 25000, 'weather service');
     const json = await res.json();
     if(!res.ok || json.error){
       throw new Error(json.reason || `weather service returned status ${res.status}`);
@@ -2688,7 +2705,7 @@ function createStressMapEngine(containerId, opts){
       const requests = years.map(y=>{
         const start = `${y}-${mm}-01`;
         const end = `${y}-${mm}-${String(lastDay).padStart(2,'0')}`;
-        return fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=auto`)
+        return fetch(om(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=auto`))
           .then(r=>r.json()).catch(()=>null);
       });
       const results = await Promise.all(requests);
@@ -2742,7 +2759,7 @@ function createStressMapEngine(containerId, opts){
     if(!place){ resultEl.innerHTML = '<p style="color:var(--rust);font-size:13.5px;">Type a town or region name first.</p>'; return; }
     resultEl.innerHTML = '<p style="font-size:13.5px;color:var(--ink-soft);">Looking that up&hellip;</p>';
     try{
-      const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(place)}&count=10&language=en&format=json`);
+      const geoRes = await fetch(om(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(place)}&count=10&language=en&format=json`));
       const geo = await geoRes.json();
       if(!geo.results || !geo.results.length){
         resultEl.innerHTML = '<p style="color:var(--rust);font-size:13.5px;">Couldn\'t find that location — try a nearby larger town name.</p>';
@@ -2815,7 +2832,7 @@ function createStressMapEngine(containerId, opts){
   async function fetchPlaceSuggestions(query){
     const seq = ++placeSuggestSeq;
     try{
-      const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=en&format=json`);
+      const res = await fetch(om(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=en&format=json`));
       const geo = await res.json();
       if(seq !== placeSuggestSeq) return; // a newer keystroke already superseded this request
       const results = geo.results || [];
@@ -2922,7 +2939,7 @@ function createStressMapEngine(containerId, opts){
       // the grid) would have a value for the single searched place. Adding it to this one shared
       // fetch costs nothing for tracker.html (an unused extra field in the response) and is required
       // for my-farms.html's kept, untouched Pest Watch code to keep working.
-      const wxRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,precipitation,weather_code&daily=precipitation_sum,weather_code,temperature_2m_max,temperature_2m_min,windspeed_10m_max,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`);
+      const wxRes = await fetch(om(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,precipitation,weather_code&daily=precipitation_sum,weather_code,temperature_2m_max,temperature_2m_min,windspeed_10m_max,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`));
       const wx = await wxRes.json();
       const cur = wx.current || {};
       const daily = wx.daily || {};
@@ -2950,7 +2967,7 @@ function createStressMapEngine(containerId, opts){
         // retry-able message (see ensureNationalGridLoaded's catch). This now does the same here.
         let gridJson, gridFetchError = null;
         try{
-          const gridRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latList}&longitude=${lonList}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,windspeed_10m_max,weathercode,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`);
+          const gridRes = await fetch(om(`https://api.open-meteo.com/v1/forecast?latitude=${latList}&longitude=${lonList}&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,windspeed_10m_max,weathercode,relative_humidity_2m_mean&past_days=3&forecast_days=4&timezone=auto`));
           gridJson = await gridRes.json();
           if(!gridRes.ok || gridJson.error){
             throw new Error(gridJson.reason || `weather service returned status ${gridRes.status}`);
